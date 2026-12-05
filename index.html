@@ -12,7 +12,7 @@
 html,body{width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#14243b;color:white;touch-action:manipulation}
 #game{position:relative;width:100%;height:100%;overflow:hidden;background:#80cfff}
 canvas{display:block;width:100%;height:100%}
-.screen{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px;text-align:center;overflow-y:auto;background:rgba(10,20,35,.91)}
+.screen{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px;text-align:center;overflow-y:auto;background:rgba(10,20,35,.93)}
 .hidden{display:none!important}
 h1{color:#ffe34c;font-size:clamp(28px,7vw,55px);text-shadow:3px 4px 0 #65451b}
 h2{font-size:clamp(23px,6vw,38px)}
@@ -28,6 +28,67 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #a77c14}
 #jumpButton{width:155px;height:70px;border-radius:50px;font-size:23px;pointer-events:auto}
 .small{font-size:13px;opacity:.8}
 #toast{position:absolute;z-index:20;top:20%;left:50%;transform:translateX(-50%);padding:12px 18px;background:rgba(0,0,0,.8);border-radius:12px;display:none}
+
+/* Przyciski telewizyjne Liquid Glass */
+#tvControls{
+position:absolute;
+z-index:8;
+top:62px;
+right:12px;
+display:flex;
+gap:12px;
+}
+#tvControls button{
+min-width:58px;
+width:58px;
+height:58px;
+padding:0;
+border-radius:19px;
+font-size:29px;
+font-weight:bold;
+color:#111;
+background:rgba(255,255,255,.32);
+border:1px solid rgba(255,255,255,.72);
+box-shadow:
+0 8px 25px rgba(0,0,0,.22),
+inset 0 1px 2px rgba(255,255,255,.9),
+inset 0 -1px 2px rgba(255,255,255,.25);
+backdrop-filter:blur(18px) saturate(180%);
+-webkit-backdrop-filter:blur(18px) saturate(180%);
+text-shadow:0 1px 1px rgba(255,255,255,.7);
+}
+#tvControls button:active{
+transform:scale(.94);
+background:rgba(255,255,255,.48);
+box-shadow:0 4px 14px rgba(0,0,0,.2),inset 0 1px 3px white;
+}
+#tvControls button:focus-visible{
+outline:3px solid #ffe34c;
+outline-offset:3px;
+}
+
+.infoText{
+width:min(650px,95%);
+max-height:45vh;
+overflow-y:auto;
+padding:15px;
+border-radius:14px;
+background:rgba(255,255,255,.1);
+line-height:1.7;
+text-align:left;
+}
+.infoText p{margin-bottom:9px}
+.infoText strong{color:#ffe34c}
+.infoSelect{margin:5px 0 10px}
+.menuButtons{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.menuButtons button{width:min(320px,95%)}
+@media(min-width:700px){
+.menuButtons{flex-direction:row;flex-wrap:wrap;justify-content:center}
+.menuButtons button{width:auto;min-width:210px}
+}
+@media(prefers-reduced-motion:reduce){
+button{transition:none}
+}
 </style>
 </head>
 
@@ -40,8 +101,17 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #a77c14}
 <div class="hudBox" id="recordText">Rekord: 0</div>
 </div>
 
-<button id="pauseButton" class="hidden">Ⅱ</button>
-<div id="controls" class="hidden"><button id="jumpButton">SKOK!</button></div>
+<button id="pauseButton" class="hidden" aria-label="Pauza">Ⅱ</button>
+
+<div id="tvControls" class="hidden">
+<button id="tvPauseButton" aria-label="Pauza" title="Pauza">Ⅱ</button>
+<button id="tvResumeButton" aria-label="Wznów" title="Wznów">▶</button>
+</div>
+
+<div id="controls" class="hidden">
+<button id="jumpButton">SKOK!</button>
+</div>
+
 <div id="toast"></div>
 
 <section id="menu" class="screen">
@@ -84,8 +154,59 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #a77c14}
 </select>
 
 <button id="startButton">▶ ROZPOCZNIJ GRĘ</button>
+
+<div class="menuButtons">
+<button id="instructionsButton" class="secondary">📖 INSTRUKCJA OBSŁUGI</button>
+<button id="changelogButton" class="secondary">📋 LOG AKTUALIZACJI</button>
+<button id="aboutButton" class="secondary">ℹ️ INFORMACJE O GRZE</button>
+</div>
+
 <p class="small">Sterowanie: SKOK lub SPACJA.</p>
 <p class="small">Cel: zdobyć 1000 punktów!</p>
+</section>
+
+<section id="instructionsScreen" class="screen hidden">
+<h1>📖 INSTRUKCJA OBSŁUGI</h1>
+<p>Wybierz urządzenie, na którym grasz:</p>
+
+<select id="instructionDevice" class="infoSelect">
+<option value="mobile">Android i iOS – telefony i tablety</option>
+<option value="tv">Telewizory</option>
+<option value="playstation">PlayStation</option>
+<option value="xbox">Xbox</option>
+</select>
+
+<div id="instructionContent" class="infoText"></div>
+<button id="instructionsBack" class="secondary">⬅ POWRÓT</button>
+</section>
+
+<section id="changelogScreen" class="screen hidden">
+<h1>📋 LOG AKTUALIZACJI</h1>
+<div class="infoText">
+<p><strong>Toaletowy Skoczek 2.0</strong></p>
+<p>• Dodano obsługę dla wszystkich urządzeń</p>
+<p>• Dodano tryb telewizyjny z osobnymi przyciskami pauzy i wznowienia</p>
+<p>• Dodano przyciski telewizyjne w stylu Liquid Glass</p>
+<p>• Dodano instrukcję obsługi dla różnych urządzeń</p>
+<p>• Dodano obsługę kontrolerów PlayStation i Xbox w zgodnych przeglądarkach</p>
+<p>• Dodano informacje o grze</p>
+<p>• Poprawiono aktualizowanie i zapisywanie rekordu</p>
+<p>• Poprawiono wyświetlanie wyniku</p>
+</div>
+<button id="changelogBack" class="secondary">⬅ POWRÓT</button>
+</section>
+
+<section id="aboutScreen" class="screen hidden">
+<h1>ℹ️ INFORMACJE O GRZE</h1>
+<div class="infoText">
+<p><strong>Nazwa:</strong> Toaletowy Skoczek 2.0</p>
+<p><strong>Kod:</strong> ChatGPT</p>
+<p><strong>Opublikowano dzięki:</strong> GitHub Pages</p>
+<p><strong>Repozytorium i zarządzanie kodem:</strong> GitHub</p>
+<p><strong>Technologie:</strong> HTML, CSS i JavaScript</p>
+<p><strong>Cel gry:</strong> zdobycie 1000 punktów.</p>
+</div>
+<button id="aboutBack" class="secondary">⬅ POWRÓT</button>
 </section>
 
 <section id="pauseScreen" class="screen hidden">
@@ -118,15 +239,19 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #a77c14}
 
 var canvas=document.getElementById("canvas");
 var ctx=canvas.getContext("2d");
-
 var $=function(id){return document.getElementById(id)};
 
 var menu=$("menu");
 var pauseScreen=$("pauseScreen");
 var gameOverScreen=$("gameOver");
 var victoryScreen=$("victory");
+var instructionsScreen=$("instructionsScreen");
+var changelogScreen=$("changelogScreen");
+var aboutScreen=$("aboutScreen");
+
 var hud=$("hud");
 var controls=$("controls");
+var tvControls=$("tvControls");
 
 var scoreText=$("scoreText");
 var recordText=$("recordText");
@@ -136,6 +261,9 @@ var bestScore=$("bestScore");
 var startButton=$("startButton");
 var jumpButton=$("jumpButton");
 var pauseButton=$("pauseButton");
+var tvPauseButton=$("tvPauseButton");
+var tvResumeButton=$("tvResumeButton");
+
 var continueButton=$("continueButton");
 var restartButton=$("restartButton");
 var backButton=$("backButton");
@@ -146,6 +274,9 @@ var victoryMenu=$("victoryMenu");
 var citySelect=$("city");
 var weatherSelect=$("weather");
 var languageSelect=$("language");
+
+var instructionDevice=$("instructionDevice");
+var instructionContent=$("instructionContent");
 
 var WIN_SCORE=1000;
 var width=0;
@@ -170,9 +301,6 @@ var selectedLanguage="pl";
 
 var obstacles=[];
 var particles=[];
-var clouds=[];
-var rain=[];
-var snow=[];
 
 var player={
 x:75,
@@ -186,31 +314,72 @@ grounded:true
 var gravity=0.75;
 var jumpPower=-15;
 
+/* Wykrywanie telewizorów – zależne od przeglądarki i jej identyfikacji */
+var isTV=/SmartTV|SMART-TV|HbbTV|Tizen|webOS|NetCast|AppleTV|Apple TV|GoogleTV|Android TV|BRAVIA|AFT[A-Z]/i.test(navigator.userAgent);
+
+/* Kontrolery */
+var gamepadPrevious={};
+var gamepadAnimationId=0;
+
 var translations={
-pl:{score:"Punkty",record:"Rekord",jump:"SKOK!",start:"ROZPOCZNIJ GRĘ",gameover:"KONIEC GRY!",restart:"ZAGRAJ PONOWNIE"},
-en:{score:"Score",record:"Record",jump:"JUMP!",start:"START GAME",gameover:"GAME OVER!",restart:"PLAY AGAIN"},
-de:{score:"Punkte",record:"Rekord",jump:"SPRINGEN!",start:"SPIEL STARTEN",gameover:"SPIEL VORBEI!",restart:"NOCHMAL"},
-es:{score:"Puntos",record:"Récord",jump:"SALTA!",start:"EMPEZAR",gameover:"FIN DEL JUEGO",restart:"JUGAR OTRA VEZ"},
-fr:{score:"Points",record:"Record",jump:"SAUT!",start:"COMMENCER",gameover:"FIN DU JEU",restart:"REJOUER"},
-it:{score:"Punti",record:"Record",jump:"SALTA!",start:"INIZIA",gameover:"FINE DEL GIOCO",restart:"RIGIOCA"},
-pt:{score:"Pontos",record:"Recorde",jump:"PULAR!",start:"COMEÇAR",gameover:"FIM DE JOGO",restart:"JOGAR NOVAMENTE"},
-nl:{score:"Punten",record:"Record",jump:"SPRING!",start:"START",gameover:"GAME OVER",restart:"OPNIEUW"},
-uk:{score:"Очки",record:"Рекорд",jump:"СТРИБОК!",start:"ПОЧАТИ ГРУ",gameover:"КІНЕЦЬ ГРИ",restart:"ГРАТИ ЗНОВУ"},
-cs:{score:"Body",record:"Rekord",jump:"SKOK!",start:"ZAČÍT HRU",gameover:"KONEC HRY",restart:"HRÁT ZNOVU"},
-ja:{score:"スコア",record:"記録",jump:"ジャンプ!",start:"ゲーム開始",gameover:"ゲームオーバー",restart:"もう一度"}
+pl:{score:"Punkty",record:"Rekord",jump:"SKOK!",start:"ROZPOCZNIJ GRĘ",restart:"ZAGRAJ PONOWNIE"},
+en:{score:"Score",record:"Record",jump:"JUMP!",start:"START GAME",restart:"PLAY AGAIN"},
+de:{score:"Punkte",record:"Rekord",jump:"SPRINGEN!",start:"SPIEL STARTEN",restart:"NOCHMAL"},
+es:{score:"Puntos",record:"Récord",jump:"SALTA!",start:"EMPEZAR",restart:"JUGAR OTRA VEZ"},
+fr:{score:"Points",record:"Record",jump:"SAUT!",start:"COMMENCER",restart:"REJOUER"},
+it:{score:"Punti",record:"Record",jump:"SALTA!",start:"INIZIA",restart:"RIGIOCA"},
+pt:{score:"Pontos",record:"Recorde",jump:"PULAR!",start:"COMEÇAR",restart:"JOGAR NOVAMENTE"},
+nl:{score:"Punten",record:"Record",jump:"SPRING!",start:"START",restart:"OPNIEUW"},
+uk:{score:"Очки",record:"Рекорд",jump:"СТРИБОК!",start:"ПОЧАТИ ГРУ",restart:"ГРАТИ ЗНОВУ"},
+cs:{score:"Body",record:"Rekord",jump:"SKOK!",start:"ZAČÍT HRU",restart:"HRÁT ZNOVU"},
+ja:{score:"スコア",record:"記録",jump:"ジャンプ!",start:"ゲーム開始",restart:"もう一度"}
+};
+
+var instructionTexts={
+mobile:
+"<p><strong>Telefony i tablety – Android oraz iOS</strong></p>"+
+"<p>• Dotknij przycisku SKOK!, aby przeskoczyć przeszkodę.</p>"+
+"<p>• Możesz też dotknąć planszy gry.</p>"+
+"<p>• Przycisk Ⅱ zatrzymuje grę.</p>"+
+"<p>• Na klawiaturze ekranowej lub fizycznej możesz użyć spacji.</p>",
+
+tv:
+"<p><strong>Telewizory</strong></p>"+
+"<p>• Przycisk Ⅱ zatrzymuje grę.</p>"+
+"<p>• Przycisk ▶ wznawia grę.</p>"+
+"<p>• Do skakania możesz użyć przycisku OK/Enter na pilocie, jeśli przeglądarka przekazuje takie zdarzenie.</p>"+
+"<p>• Możesz też użyć zgodnego kontrolera.</p>"+
+"<p>• Wykrywanie telewizora zależy od informacji udostępnianych przez przeglądarkę.</p>",
+
+playstation:
+"<p><strong>PlayStation</strong></p>"+
+"<p>• Krzyżyk (✕) – skok.</p>"+
+"<p>• Przycisk Options / Start – pauza lub wznowienie, jeśli przeglądarka udostępnia go przez Gamepad API.</p>"+
+"<p>• Możesz także używać klawiatury lub przycisków ekranowych.</p>",
+
+xbox:
+"<p><strong>Xbox</strong></p>"+
+"<p>• Przycisk A – skok.</p>"+
+"<p>• Przycisk Menu / Start – pauza lub wznowienie, jeśli przeglądarka udostępnia go przez Gamepad API.</p>"+
+"<p>• Możesz także używać klawiatury lub przycisków ekranowych.</p>"
 };
 
 function loadRecord(){
-try{return Number(localStorage.getItem("toaletowySkoczekRecord"))||0}
-catch(e){return 0}
+try{
+return Math.max(0,Number(localStorage.getItem("toaletowySkoczekRecord"))||0);
+}catch(e){
+return 0;
+}
 }
 
 function saveRecord(){
 if(score>record){
 record=score;
-try{localStorage.setItem("toaletowySkoczekRecord",String(record))}
-catch(e){}
+try{
+localStorage.setItem("toaletowySkoczekRecord",String(record));
+}catch(e){}
 }
+updateHUD();
 }
 
 record=loadRecord();
@@ -251,11 +420,35 @@ updateHUD();
 }
 
 function showOnly(screen){
-[menu,pauseScreen,gameOverScreen,victoryScreen].forEach(function(item){
+[
+menu,pauseScreen,gameOverScreen,victoryScreen,
+instructionsScreen,changelogScreen,aboutScreen
+].forEach(function(item){
 item.classList.add("hidden");
 });
 if(screen)screen.classList.remove("hidden");
 }
+
+function updateInstruction(){
+instructionContent.innerHTML=instructionTexts[instructionDevice.value]||instructionTexts.mobile;
+}
+
+function updatePauseControls(){
+if(isTV){
+pauseButton.classList.add("hidden");
+tvControls.classList.remove("hidden");
+}else{
+pauseButton.classList.remove("hidden");
+tvControls.classList.add("hidden");
+}
+}
+
+function hideGameControls(){
+pauseButton.classList.add("hidden");
+tvControls.classList.add("hidden");
+}
+
+/* Rysowanie świata */
 
 function drawSky(){
 var gradient=ctx.createLinearGradient(0,0,0,height);
@@ -490,276 +683,7 @@ drawToilet(o.x,o.y,1);
 });
 }
 
-function draw(){
-if(!ctx||!width||!height)return;
-drawSky();
-drawSun();
-drawClouds();
-drawBuildings();
-drawLandmark();
-drawGround();
-drawObstacles();
-drawPlayer();
-drawWeather();
-}
-
-function jump(){
-if(!running||paused||gameEnded)return;
-if(player.grounded){
-player.velocityY=jumpPower;
-player.grounded=false;
-}
-}
-
-function createObstacle(){
-var y=groundY()-72;
-obstacles.push({x:width+30,y:y,w:65,h:75,passed:false});
-}
-
-function updatePlayer(delta){
-player.velocityY+=gravity*delta;
-player.y+=player.velocityY*delta;
-var floor=groundY()-player.height;
-if(player.y>=floor){
-player.y=floor;
-player.velocityY=0;
-player.grounded=true;
-}
-}
-
-function updateObstacles(delta){
-obstacleTimer+=delta;
-var interval=Math.max(48,95-score*.035);
-if(obstacleTimer>interval){
-createObstacle();
-obstacleTimer=0;
-}
-for(var i=obstacles.length-1;i>=0;i--){
-var o=obstacles[i];
-o.x-=speed*delta;
-if(!o.passed&&o.x+o.w<player.x){
-o.passed=true;
-score=Math.min(WIN_SCORE,score+1);
-updateHUD();
-saveRecord();
-}
-if(o.x+o.w<0)obstacles.splice(i,1);
-}
-}
-
-function checkCollision(){
-var px=player.x+7;
-var py=player.y+5;
-var pw=player.width-14;
-var ph=player.height-7;
-for(var i=0;i<obstacles.length;i++){
-var o=obstacles[i];
-if(px<o.x+o.w-7&&px+pw>o.x+8&&py<o.y+o.h-5&&py+ph>o.y+15){
-endGame();
-return;
-}
-}
-}
-
-function updateParticles(delta){
-for(var i=particles.length-1;i>=0;i--){
-var p=particles[i];
-p.x+=p.vx*delta;
-p.y+=p.vy*delta;
-p.life-=delta;
-if(p.life<=0)particles.splice(i,1);
-}
-}
-
-function spawnParticles(){
-for(var i=0;i<10;i++){
-particles.push({
-x:player.x+20,
-y:player.y+player.height,
-vx:random(-3,3),
-vy:random(-4,-1),
-life:25
-});
-}
-}
-
 function drawParticles(){
 particles.forEach(function(p){
 ctx.globalAlpha=Math.max(0,p.life/25);
-ctx.fillStyle="#ffe34c";
-ctx.fillRect(p.x,p.y,5,5);
-});
-ctx.globalAlpha=1;
-}
-
-function update(delta){
-if(!running||paused||gameEnded)return;
-frame+=delta;
-speed=Math.min(12,6+score*.006);
-updatePlayer(delta);
-updateObstacles(delta);
-updateParticles(delta);
-checkCollision();
-if(score>=WIN_SCORE)winGame();
-}
-
-function gameLoop(timestamp){
-if(!running||paused)return;
-var delta=lastTime?Math.min((timestamp-lastTime)/16.67,2):1;
-lastTime=timestamp;
-update(delta);
-draw();
-drawParticles();
-if(running&&!paused)animationId=requestAnimationFrame(gameLoop);
-}
-
-function startGame(){
-cancelAnimationFrame(animationId);
-score=0;
-speed=6;
-frame=0;
-obstacleTimer=0;
-obstacles=[];
-particles=[];
-player.y=groundY()-player.height;
-player.velocityY=0;
-player.grounded=true;
-running=true;
-paused=false;
-gameEnded=false;
-lastTime=0;
-showOnly(null);
-hud.classList.remove("hidden");
-controls.classList.remove("hidden");
-pauseButton.classList.remove("hidden");
-updateHUD();
-animationId=requestAnimationFrame(gameLoop);
-}
-
-function endGame(){
-if(gameEnded)return;
-gameEnded=true;
-running=false;
-paused=false;
-cancelAnimationFrame(animationId);
-saveRecord();
-hud.classList.add("hidden");
-controls.classList.add("hidden");
-pauseButton.classList.add("hidden");
-finalScore.textContent="Wynik: "+score;
-bestScore.textContent="Rekord: "+record;
-showOnly(gameOverScreen);
-draw();
-}
-
-function winGame(){
-if(gameEnded)return;
-score=WIN_SCORE;
-updateHUD();
-saveRecord();
-gameEnded=true;
-running=false;
-paused=false;
-cancelAnimationFrame(animationId);
-hud.classList.add("hidden");
-controls.classList.add("hidden");
-pauseButton.classList.add("hidden");
-showOnly(victoryScreen);
-draw();
-}
-
-function pauseGame(){
-if(!running||paused||gameEnded)return;
-paused=true;
-cancelAnimationFrame(animationId);
-showOnly(pauseScreen);
-}
-
-function resumeGame(){
-if(!running||!paused)return;
-paused=false;
-showOnly(null);
-lastTime=0;
-animationId=requestAnimationFrame(gameLoop);
-}
-
-function returnToMenu(){
-running=false;
-paused=false;
-gameEnded=false;
-cancelAnimationFrame(animationId);
-hud.classList.add("hidden");
-controls.classList.add("hidden");
-pauseButton.classList.add("hidden");
-showOnly(menu);
-draw();
-}
-
-function setOptions(){
-selectedCity=citySelect.value;
-selectedWeather=weatherSelect.value;
-selectedLanguage=languageSelect.value;
-translateInterface();
-draw();
-}
-
-startButton.addEventListener("click",function(){
-setOptions();
-startGame();
-});
-
-jumpButton.addEventListener("click",jump);
-pauseButton.addEventListener("click",pauseGame);
-continueButton.addEventListener("click",resumeGame);
-restartButton.addEventListener("click",startGame);
-backButton.addEventListener("click",returnToMenu);
-pauseMenuButton.addEventListener("click",returnToMenu);
-victoryRestart.addEventListener("click",startGame);
-victoryMenu.addEventListener("click",returnToMenu);
-
-citySelect.addEventListener("change",function(){
-selectedCity=citySelect.value;
-draw();
-});
-
-weatherSelect.addEventListener("change",function(){
-selectedWeather=weatherSelect.value;
-draw();
-});
-
-languageSelect.addEventListener("change",function(){
-selectedLanguage=languageSelect.value;
-translateInterface();
-});
-
-window.addEventListener("keydown",function(event){
-if(event.code==="Space"||event.code==="ArrowUp"){
-event.preventDefault();
-jump();
-}
-if(event.code==="Escape"&&running&&!paused)pauseGame();
-else if(event.code==="Escape"&&paused)resumeGame();
-if(event.code==="Enter"&&gameEnded)startGame();
-});
-
-canvas.addEventListener("pointerdown",function(){
-jump();
-});
-
-document.addEventListener("visibilitychange",function(){
-if(document.hidden&&running&&!paused)pauseGame();
-});
-
-function initialize(){
-resizeCanvas();
-translateInterface();
-updateHUD();
-draw();
-}
-
-initialize();
-
-})();
-</script>
-</body>
-</html>
+ctx.fillStyle="#ffe3
