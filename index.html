@@ -126,18 +126,9 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 
 <p><b>Pauza:</b> wybierz przycisk „Pauza” albo naciśnij P lub Esc.</p>
 <p>Wskazówka: wykonuj skok odpowiednio wcześnie. Nie musisz przytrzymywać przycisku.</p>
+<<div class="actions">
+  <button data-back>← Wróć do menu</button>
 </div>
-<p id="settingsStatus" class="small-note" aria-live="polite">
-Ustawienia nie zostały jeszcze zapisane.
-</p>
-
-<div class="actions">
-<button id="saveSettingsButton">💾 Zapisz ustawienia</button>
-<button id="resetSettingsButton">↩ Przywróć domyślne</button>
-<button data-back>← Wróć do menu</button>
-</div>
-</div>
-</section>
 
 <section class="screen" id="updatesScreen">
 <div class="panel">
@@ -273,9 +264,15 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 </div>
 
 <p class="content">Tryb dostępności pokazuje dodatkowe ostrzeżenie o zbliżającej się przeszkodzie. Nie włącza ani nie wyłącza systemowego TalkBacka.</p>
-<div class="actions"><button data-back>← Wróć do menu</button></div>
+<div class="actions">
+  <button id="saveSettingsButton">💾 Zapisz ustawienia</button>
+  <button id="resetSettingsButton">↩ Przywróć domyślne</button>
+  <button data-back>← Wróć do menu</button>
 </div>
-</section>
+
+<p id="settingsStatus" class="small-note" aria-live="polite">
+  Ustawienia nie zostały jeszcze zapisane.
+</p>
 
 <section class="screen" id="aboutScreen">
 <div class="panel">
