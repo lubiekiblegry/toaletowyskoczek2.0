@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -13,6 +12,7 @@ button,select{font:inherit}
 button{border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:13px 18px;color:#fff;background:linear-gradient(145deg,#34577c,#203a59);box-shadow:0 5px 16px #0005;cursor:pointer}
 button:focus-visible,select:focus-visible{outline:3px solid #8bd5ff;outline-offset:3px}
 button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:wait}
 .screen{position:absolute;inset:0;display:none;overflow:auto;padding:20px;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 0%,#29466a 0,#14243b 55%,#0d1727 100%)}
 .screen.active{display:flex}
 .panel{width:min(720px,100%);max-height:100%;overflow:auto;padding:clamp(18px,4vw,32px);border:1px solid #ffffff30;border-radius:26px;background:#172b43dc;box-shadow:0 18px 60px #0007;backdrop-filter:blur(12px)}
@@ -72,6 +72,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <div class="panel">
 <h1>🚽 Toaletowy Skoczek</h1>
 <p class="subtitle">Wersja 2.0.0.2</p>
+
 <div class="menu-buttons">
 <button id="startButton">▶ Rozpocznij grę</button>
 <button data-screen="instructionsScreen">❔ Instrukcja</button>
@@ -80,19 +81,23 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <button data-screen="aboutScreen">ⓘ O grze</button>
 <button id="feedbackButton">💬 Wyślij opinię</button>
 </div>
+
 <p class="small-note">Przeskakuj toalety i zdobądź 1000 punktów!</p>
 
 <div class="kibel-ai" id="kibelAI">
 <h2>🤖 Zapytaj się Kibel AI</h2>
 <p class="small-note">Asystent gry Toaletowy Skoczek</p>
+
 <div id="kibelAIChat" class="kibel-ai-chat" role="log" aria-live="polite">
 <div class="kibel-ai-message bot">Cześć! Jestem Kibel AI. Mogę pomóc Ci w sprawach gry. 🚽</div>
 </div>
+
 <div class="kibel-ai-controls">
 <input id="kibelAIInput" type="text" maxlength="1000" placeholder="Napisz wiadomość..." aria-label="Wiadomość do Kibel AI">
 <button id="kibelAIMicrophone" type="button" aria-label="Mów do Kibel AI">🎤</button>
 <button id="kibelAISend" type="button">Wyślij</button>
 </div>
+
 <p id="kibelAIStatus" class="small-note" aria-live="polite">Asystent gry jest gotowy.</p>
 </div>
 </div>
@@ -109,6 +114,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <li>Kolizja z przeszkodą kończy rozgrywkę.</li>
 <li>Celem jest zdobycie 1000 punktów. Rekord jest zapisywany na urządzeniu.</li>
 </ol>
+
 <h3>Sterowanie zależnie od urządzenia</h3>
 <ul>
 <li><b>Telefon:</b> dotknij ekranu lub przycisku „SKOK!”.</li>
@@ -117,6 +123,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <li><b>Telewizor:</b> użyj pilota — OK, Enter lub ↑; ← i → przechodzą między opcjami.</li>
 <li><b>Konsola:</b> użyj przycisku potwierdzenia lub strzałki w górę.</li>
 </ul>
+
 <p><b>Pauza:</b> wybierz przycisk „Pauza” albo naciśnij P lub Esc.</p>
 <p>Wskazówka: wykonuj skok odpowiednio wcześnie. Nie musisz przytrzymywać przycisku.</p>
 </div>
@@ -128,12 +135,16 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <div class="panel">
 <h2>📋 Dziennik aktualizacji</h2>
 <div class="content">
-  🚽 Wersja 2.0.0.2
 
-- 🤖 Dodano Kibel AI – inteligentnego asystenta gry.
-- 💬 Możliwość zadawania pytań i otrzymywania odpowiedzi.
-- 🎤 Obsługa komunikacji głosowej przez mikrofon.
-- ☁️ Połączenie z modelem AI za pośrednictwem Cloudflare Workers AI.
+<h3>🚽 Wersja 2.0.0.2</h3>
+<p>Nowości i ulepszenia:</p>
+<div class="update-list">
+<div class="update-item">🤖 Dodano Kibel AI — inteligentnego asystenta gry.</div>
+<div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div>
+<div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div>
+<div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Workers AI.</div>
+</div>
+
 <h3>🚽 Wersja 2.0.0.1</h3>
 <p>Lista funkcji i ulepszeń gry:</p>
 <div class="update-list">
@@ -153,16 +164,19 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <div class="update-item">📋 Dziennik aktualizacji.</div>
 <div class="update-item">❔ Rozbudowana instrukcja obsługi.</div>
 </div>
+
 <h3>ℹ️ Informacja o funkcjach</h3>
 <div class="update-note">
 Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działanie nie zostało jeszcze zaimplementowane.
 </div>
+
 <h3>Wersja 2.0.0.0.0</h3>
 <ul>
 <li>Rozbudowane menu.</li>
 <li>Wybór języka, miasta i pogody.</li>
 <li>Cel gry: 1000 punktów.</li>
 </ul>
+
 <h3>Wersja 1.0.0.0.0</h3>
 <ul>
 <li>Pierwsza podstawowa wersja gry.</li>
@@ -177,6 +191,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <div class="panel">
 <h2>⚙ Ustawienia</h2>
 <div class="field-grid">
+
 <label class="field">Język
 <select id="languageSelect">
 <option value="pl">Polski</option>
@@ -192,6 +207,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="ja">日本語</option>
 </select>
 </label>
+
 <label class="field">Miasto
 <select id="citySelect">
 <option value="warsaw">Warszawa</option>
@@ -204,6 +220,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="rio">Rio de Janeiro</option>
 </select>
 </label>
+
 <label class="field">Pogoda
 <select id="weatherSelect">
 <option value="sun">Słońce</option>
@@ -212,6 +229,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="fog">Mgła</option>
 </select>
 </label>
+
 <label class="field">Tryb urządzenia
 <select id="deviceSelect">
 <option value="phone">Telefon</option>
@@ -221,12 +239,14 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="console">Konsola</option>
 </select>
 </label>
+
 <label class="field">Dźwięk
 <select id="soundSelect">
 <option value="on">Włączony</option>
 <option value="off">Wyłączony</option>
 </select>
 </label>
+
 <label class="field">Głośność
 <select id="volumeSelect">
 <option value="0.25">25%</option>
@@ -235,6 +255,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="1">100%</option>
 </select>
 </label>
+
 <label class="field">Tryb dostępności
 <select id="accessSelect">
 <option value="off">Wyłączony</option>
@@ -242,6 +263,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 </select>
 </label>
 </div>
+
 <p class="content">Tryb dostępności pokazuje dodatkowe ostrzeżenie o zbliżającej się przeszkodzie. Nie włącza ani nie wyłącza systemowego TalkBacka.</p>
 <div class="actions"><button data-back>← Wróć do menu</button></div>
 </div>
@@ -260,14 +282,17 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 
 <section class="screen" id="gameScreen" aria-label="Gra">
 <canvas id="gameCanvas"></canvas>
+
 <div class="hud">
 <div class="hudbox">Wynik: <span id="score">0</span></div>
 <div class="hudbox">Rekord: <span id="best">0</span></div>
 </div>
+
 <div class="game-controls">
 <button id="pauseButton">Ⅱ Pauza</button>
 <button id="jumpButton">SKOK!</button>
 </div>
+
 <div id="overlay">
 <div class="overlay-panel">
 <h2 id="overlayTitle">Pauza</h2>
@@ -313,7 +338,6 @@ var overlay=document.getElementById("overlay");
 var overlayTitle=document.getElementById("overlayTitle");
 var overlayText=document.getElementById("overlayText");
 
-/* Adres opublikowanego Cloudflare Workera Kibel AI */
 var KIBEL_AI_URL="https://snowy-silence-d8f6.creeperekofficial2026.workers.dev";
 
 var score=0,best=0,running=false,paused=false;
@@ -423,6 +447,7 @@ raf=requestAnimationFrame(loop);
 }
 
 function endGame(){
+if(gameOver)return;
 running=false;
 gameOver=true;
 overlayTitle.textContent=score>=1000?"🎉 Wygrana!":"Koniec gry";
@@ -457,6 +482,7 @@ dubai:"#5c536b",
 rome:"#5b5265",
 rio:"#35606a"
 };
+
 ctx.fillStyle="#8bb4d2";
 ctx.fillRect(0,0,w,h);
 ctx.fillStyle=colors[city]||"#38516b";
@@ -601,7 +627,7 @@ drawPlayer();
 if(running)raf=requestAnimationFrame(loop);
 }
 
-/* KIBEL AI — połączenie z prawdziwym modelem przez Cloudflare Worker */
+/* KIBEL AI — połączenie przez Cloudflare Worker */
 var aiChat=document.getElementById("kibelAIChat");
 var aiInput=document.getElementById("kibelAIInput");
 var aiStatus=document.getElementById("kibelAIStatus");
@@ -640,17 +666,20 @@ if(!response.ok){
 throw new Error(data.error||"Błąd połączenia ("+response.status+").");
 }
 
-aiAddMessage(data.answer||"Nie otrzymałem odpowiedzi.","bot");
+if(!data.answer){
+throw new Error("Serwer nie zwrócił odpowiedzi.");
+}
+
+aiAddMessage(data.answer,"bot");
 aiStatus.textContent="Odpowiedź otrzymana.";
 
 }catch(error){
-aiAddMessage("Nie udało się połączyć z Kibel AI. Spróbuj ponownie za chwilę.","bot");
+aiAddMessage("Nie udało się połączyć z Kibel AI. Sprawdź połączenie i spróbuj ponownie.","bot");
 aiStatus.textContent="Błąd połączenia z asystentem.";
 
 }finally{
 aiBusy=false;
 aiSend.disabled=false;
-aiInput.focus();
 }
 }
 
@@ -663,7 +692,7 @@ askKibelAI();
 }
 });
 
-/* Rozpoznawanie mowy — jeśli przeglądarka obsługuje Web Speech API */
+/* Rozpoznawanie mowy — zależne od obsługi przeglądarki */
 var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 if(SpeechRecognition){
