@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#14243b">
-<title>Toaletowy Skoczek 2.0.0.1</title>
+<title>Toaletowy Skoczek 2.0.0.2</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b2c;color:#f5f8ff;font-family:Arial,Helvetica,sans-serif}
@@ -22,6 +22,25 @@ h2{font-size:clamp(24px,5vw,34px);margin:0 0 16px}
 .menu-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .menu-buttons button{min-height:54px;font-weight:bold}
 .small-note{font-size:13px;color:#b9c9dc;text-align:center;margin-top:18px}
+
+/* KIBEL AI */
+.kibel-ai{margin-top:24px;padding:16px;border:1px solid #ffffff30;border-radius:20px;background:#ffffff0b}
+.kibel-ai h2{font-size:22px;text-align:center;margin:0 0 8px}
+.kibel-ai-chat{height:190px;overflow-y:auto;padding:10px;border-radius:14px;background:#0b1727aa;border:1px solid #ffffff20;display:flex;flex-direction:column;gap:8px}
+.kibel-ai-message{max-width:90%;padding:9px 12px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:14px}
+.kibel-ai-message.bot{align-self:flex-start;background:#294766;color:#fff}
+.kibel-ai-message.user{align-self:flex-end;background:#17618a;color:#fff}
+.kibel-ai-controls{display:flex;gap:7px;margin-top:10px}
+.kibel-ai-controls input{min-width:0;flex:1;padding:12px;border-radius:12px;border:1px solid #ffffff35;background:#0e1c2d;color:white}
+.kibel-ai-controls button{padding:10px 12px}
+#kibelAIMicrophone{min-width:46px}
+#kibelAIStatus{margin:8px 0 0}
+@media(max-width:420px){
+.kibel-ai-controls{flex-wrap:wrap}
+.kibel-ai-controls input{flex-basis:100%}
+.kibel-ai-controls button{flex:1}
+}
+
 .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
 .field{display:flex;flex-direction:column;gap:7px;color:#dce8f6}
 select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff35;background:#0e1c2d;color:white}
@@ -52,7 +71,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <section class="screen active" id="menuScreen" aria-label="Menu główne">
 <div class="panel">
 <h1>🚽 Toaletowy Skoczek</h1>
-<p class="subtitle">Wersja 2.0.0.1</p>
+<p class="subtitle">Wersja 2.0.0.2</p>
 <div class="menu-buttons">
 <button id="startButton">▶ Rozpocznij grę</button>
 <button data-screen="instructionsScreen">❔ Instrukcja</button>
@@ -62,6 +81,20 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <button id="feedbackButton">💬 Wyślij opinię</button>
 </div>
 <p class="small-note">Przeskakuj toalety i zdobądź 1000 punktów!</p>
+
+<div class="kibel-ai" id="kibelAI">
+<h2>🤖 Zapytaj się Kibel AI</h2>
+<p class="small-note">Asystent gry Toaletowy Skoczek</p>
+<div id="kibelAIChat" class="kibel-ai-chat" role="log" aria-live="polite">
+<div class="kibel-ai-message bot">Cześć! Jestem Kibel AI. Mogę pomóc Ci w sprawach gry. 🚽</div>
+</div>
+<div class="kibel-ai-controls">
+<input id="kibelAIInput" type="text" maxlength="1000" placeholder="Napisz wiadomość..." aria-label="Wiadomość do Kibel AI">
+<button id="kibelAIMicrophone" type="button" aria-label="Mów do Kibel AI">🎤</button>
+<button id="kibelAISend" type="button">Wyślij</button>
+</div>
+<p id="kibelAIStatus" class="small-note" aria-live="polite">Asystent gry jest gotowy.</p>
+</div>
 </div>
 </section>
 
@@ -91,15 +124,12 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 </div>
 </section>
 
-<!-- DZIENNIK AKTUALIZACJI -->
 <section class="screen" id="updatesScreen">
 <div class="panel">
 <h2>📋 Dziennik aktualizacji</h2>
 <div class="content">
-
 <h3>🚽 Wersja 2.0.0.1</h3>
 <p>Lista funkcji i ulepszeń gry:</p>
-
 <div class="update-list">
 <div class="update-item">✨ Ulepszony interfejs w stylu Liquid Glass.</div>
 <div class="update-item">🏙️ Wybór jednego z 8 miast.</div>
@@ -117,19 +147,16 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <div class="update-item">📋 Dziennik aktualizacji.</div>
 <div class="update-item">❔ Rozbudowana instrukcja obsługi.</div>
 </div>
-
 <h3>ℹ️ Informacja o funkcjach</h3>
 <div class="update-note">
 Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działanie nie zostało jeszcze zaimplementowane.
 </div>
-
 <h3>Wersja 2.0.0.0.0</h3>
 <ul>
 <li>Rozbudowane menu.</li>
 <li>Wybór języka, miasta i pogody.</li>
 <li>Cel gry: 1000 punktów.</li>
 </ul>
-
 <h3>Wersja 1.0.0.0.0</h3>
 <ul>
 <li>Pierwsza podstawowa wersja gry.</li>
@@ -144,7 +171,6 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <div class="panel">
 <h2>⚙ Ustawienia</h2>
 <div class="field-grid">
-
 <label class="field">Język
 <select id="languageSelect">
 <option value="pl">Polski</option>
@@ -160,7 +186,6 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="ja">日本語</option>
 </select>
 </label>
-
 <label class="field">Miasto
 <select id="citySelect">
 <option value="warsaw">Warszawa</option>
@@ -173,7 +198,6 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="rio">Rio de Janeiro</option>
 </select>
 </label>
-
 <label class="field">Pogoda
 <select id="weatherSelect">
 <option value="sun">Słońce</option>
@@ -182,7 +206,6 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="fog">Mgła</option>
 </select>
 </label>
-
 <label class="field">Tryb urządzenia
 <select id="deviceSelect">
 <option value="phone">Telefon</option>
@@ -192,14 +215,12 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="console">Konsola</option>
 </select>
 </label>
-
 <label class="field">Dźwięk
 <select id="soundSelect">
 <option value="on">Włączony</option>
 <option value="off">Wyłączony</option>
 </select>
 </label>
-
 <label class="field">Głośność
 <select id="volumeSelect">
 <option value="0.25">25%</option>
@@ -208,14 +229,12 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <option value="1">100%</option>
 </select>
 </label>
-
 <label class="field">Tryb dostępności
 <select id="accessSelect">
 <option value="off">Wyłączony</option>
 <option value="on">Włączony</option>
 </select>
 </label>
-
 </div>
 <p class="content">Tryb dostępności pokazuje dodatkowe ostrzeżenie o zbliżającej się przeszkodzie. Nie włącza ani nie wyłącza systemowego TalkBacka.</p>
 <div class="actions"><button data-back>← Wróć do menu</button></div>
@@ -227,7 +246,7 @@ Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działani
 <h2>ⓘ O grze</h2>
 <div class="content">
 <p>Toaletowy Skoczek to prosta gra zręcznościowa. Twoim zadaniem jest przeskakiwanie toalet. Każda ominięta przeszkoda daje jeden punkt. Spróbuj zdobyć 1000 punktów!</p>
-<p>Wersja: 2.0.0.1</p>
+<p>Wersja: 2.0.0.2</p>
 </div>
 <div class="actions"><button data-back>← Wróć do menu</button></div>
 </div>
@@ -287,6 +306,9 @@ var bestEl=document.getElementById("best");
 var overlay=document.getElementById("overlay");
 var overlayTitle=document.getElementById("overlayTitle");
 var overlayText=document.getElementById("overlayText");
+
+/* Adres opublikowanego Cloudflare Workera Kibel AI */
+var KIBEL_AI_URL="https://snowy-silence-d8f6.creeperekofficial2026.workers.dev";
 
 var score=0,best=0,running=false,paused=false;
 var gameOver=false,frame=0,speed=3.8,ground=0;
@@ -571,6 +593,111 @@ return o.x+o.w>-10;
 drawPlayer();
 
 if(running)raf=requestAnimationFrame(loop);
+}
+
+/* KIBEL AI — połączenie z prawdziwym modelem przez Cloudflare Worker */
+var aiChat=document.getElementById("kibelAIChat");
+var aiInput=document.getElementById("kibelAIInput");
+var aiStatus=document.getElementById("kibelAIStatus");
+var aiSend=document.getElementById("kibelAISend");
+var aiMic=document.getElementById("kibelAIMicrophone");
+var aiBusy=false;
+
+function aiAddMessage(text,who){
+var el=document.createElement("div");
+el.className="kibel-ai-message "+who;
+el.textContent=text;
+aiChat.appendChild(el);
+aiChat.scrollTop=aiChat.scrollHeight;
+}
+
+async function askKibelAI(){
+var message=aiInput.value.trim();
+if(!message||aiBusy)return;
+
+aiInput.value="";
+aiAddMessage(message,"user");
+aiBusy=true;
+aiSend.disabled=true;
+aiStatus.textContent="Kibel AI przygotowuje odpowiedź...";
+
+try{
+var response=await fetch(KIBEL_AI_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:message})
+});
+
+var data=await response.json();
+
+if(!response.ok){
+throw new Error(data.error||"Błąd połączenia ("+response.status+").");
+}
+
+aiAddMessage(data.answer||"Nie otrzymałem odpowiedzi.","bot");
+aiStatus.textContent="Odpowiedź otrzymana.";
+
+}catch(error){
+aiAddMessage("Nie udało się połączyć z Kibel AI. Spróbuj ponownie za chwilę.","bot");
+aiStatus.textContent="Błąd połączenia z asystentem.";
+
+}finally{
+aiBusy=false;
+aiSend.disabled=false;
+aiInput.focus();
+}
+}
+
+aiSend.addEventListener("click",askKibelAI);
+
+aiInput.addEventListener("keydown",function(e){
+if(e.key==="Enter"){
+e.preventDefault();
+askKibelAI();
+}
+});
+
+/* Rozpoznawanie mowy — jeśli przeglądarka obsługuje Web Speech API */
+var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+var recognition=new SpeechRecognition();
+recognition.lang="pl-PL";
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+
+recognition.onstart=function(){
+aiStatus.textContent="Słucham...";
+aiMic.disabled=true;
+};
+
+recognition.onresult=function(event){
+var spoken=event.results[0][0].transcript;
+aiInput.value=spoken;
+aiStatus.textContent="Rozpoznano mowę. Wysyłam wiadomość...";
+askKibelAI();
+};
+
+recognition.onerror=function(){
+aiStatus.textContent="Nie udało się rozpoznać mowy. Możesz napisać wiadomość.";
+};
+
+recognition.onend=function(){
+aiMic.disabled=false;
+};
+
+aiMic.addEventListener("click",function(){
+try{
+recognition.start();
+}catch(e){
+aiStatus.textContent="Mikrofon jest już uruchomiony.";
+}
+});
+
+}else{
+aiMic.addEventListener("click",function(){
+aiStatus.textContent="Ta przeglądarka nie obsługuje rozpoznawania mowy. Możesz korzystać z czatu tekstowego.";
+});
 }
 
 document.getElementById("startButton").addEventListener("click",start);
