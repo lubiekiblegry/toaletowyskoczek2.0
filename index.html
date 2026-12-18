@@ -74,6 +74,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <button data-screen="settingsScreen">⚙ Ustawienia</button>
 <button data-screen="aboutScreen">ⓘ O grze</button>
 <button id="feedbackButton">💬 Wyślij opinię</button>
+<button id="betaButton">🧪 Wypróbuj wersję BETA</button>
 </div>
 <p class="small-note">Przeskakuj toalety i zdobądź 1000 punktów!</p>
 <div class="kibel-ai" id="kibelAI">
@@ -121,7 +122,7 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <div class="panel">
 <h2>📋 Dziennik aktualizacji</h2><div class="content">
 <h3>🚽 Wersja 2.0.0.2</h3><p>Nowości i ulepszenia:</p><div class="update-list">
-<div class="update-item">🤖 Dodano Kibel AI — inteligentnego asystenta gry.</div><div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div><div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div><div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Worker.</div><div class="update-item">💾 Dodano zapisywanie i wczytywanie ustawień.</div><div class="update-item">❓ Dodano przykładowe pytania do Kibel AI.</div>
+<div class="update-item">🤖 Dodano Kibel AI — inteligentnego asystenta gry.</div><div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div><div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div><div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Worker.</div><div class="update-item">💾 Dodano zapisywanie i wczytywanie ustawień.</div><div class="update-item">❓ Dodano przykładowe pytania do Kibel AI.</div><div class="update-item">🧪 Dodano przycisk „Wypróbuj wersję BETA”, który prowadzi do otwartej wersji testowej gry.</div>
 </div>
 <h3>🚽 Wersja 2.0.0.1</h3><p>Lista funkcji i ulepszeń gry:</p><div class="update-list">
 <div class="update-item">✨ Ulepszony interfejs w stylu Liquid Glass.</div><div class="update-item">🏙️ Wybór jednego z 8 miast.</div><div class="update-item">🌦️ Wybór pogody: słońce, deszcz, śnieg i mgła.</div><div class="update-item">🌍 Wybór spośród 11 języków.</div><div class="update-item">🔊 Efekty dźwiękowe.</div><div class="update-item">🔉 Regulacja głośności.</div><div class="update-item">📱 Wybór trybu urządzenia.</div><div class="update-item">♿ Opcja dostępności w ustawieniach.</div><div class="update-item">🏆 Zapisywanie najlepszego wyniku.</div><div class="update-item">📊 Aktualizowanie punktacji po każdym przeskoczeniu toalety.</div><div class="update-item">⏸️ Pauza i wznawianie gry.</div><div class="update-item">🔄 Ponowne rozpoczęcie rozgrywki.</div><div class="update-item">🎉 Ekran zwycięstwa po zdobyciu 1000 punktów.</div><div class="update-item">📋 Dziennik aktualizacji.</div><div class="update-item">❔ Rozbudowana instrukcja obsługi.</div>
@@ -260,6 +261,7 @@ else{aiMic.addEventListener("click",function(){aiStatus.textContent="Ta przeglą
 
 document.getElementById("startButton").addEventListener("click",start);
 document.getElementById("feedbackButton").addEventListener("click",function(){window.location.href="https://lubiekiblegry.github.io/feedback/";});
+document.getElementById("betaButton").addEventListener("click",function(){window.location.href="https://lubiekiblegry.github.io/toaletowyskoczek/beta";});
 document.getElementById("jumpButton").addEventListener("click",jump);
 document.getElementById("pauseButton").addEventListener("click",pause);
 document.getElementById("resumeButton").addEventListener("click",resume);
