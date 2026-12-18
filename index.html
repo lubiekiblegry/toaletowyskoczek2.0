@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#14243b">
-<title>Toaletowy Skoczek 2.0.0.2</title>
+<title>Toaletowy Skoczek BETA 2.5.0.0</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101b2c;color:#f5f8ff;font-family:Arial,Helvetica,sans-serif}
@@ -59,6 +59,9 @@ select{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff35;bac
 .overlay-panel h2{margin-bottom:8px}
 kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #ffffff30}
 @media(min-width:900px){.panel{padding:34px}}
+.beta-notice{margin:0 0 18px;padding:12px 14px;border:1px solid #e8b95b88;border-radius:16px;background:#a86a1d22;text-align:center;color:#ffe7b0;font-size:14px;line-height:1.45}
+.beta-notice strong{display:block;font-size:16px;margin-bottom:4px}
+.beta-notice a{display:inline-block;margin-top:8px;color:#c9e8ff;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -66,7 +69,8 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <section class="screen active" id="menuScreen" aria-label="Menu główne">
 <div class="panel">
 <h1>🚽 Toaletowy Skoczek</h1>
-<p class="subtitle">Wersja 2.0.0.2</p>
+<p class="subtitle" id="versionLabel">Wersja 2.5.0.0</p>
+<div class="beta-notice"><strong>🧪 WERSJA BETA — 2.5.0.0</strong>To wersja testowa. Niektóre tłumaczenia lub funkcje mogą wymagać poprawek. Opinie i zgłoszenia błędów są dobrowolne.<br><a href="https://lubiekiblegry.github.io/toaletowyskoczek2.0/">← Wróć do stabilnej wersji 2.0.0.2</a></div>
 <div class="menu-buttons">
 <button id="startButton">▶ Rozpocznij grę</button>
 <button data-screen="instructionsScreen">❔ Instrukcja</button>
@@ -74,7 +78,6 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <button data-screen="settingsScreen">⚙ Ustawienia</button>
 <button data-screen="aboutScreen">ⓘ O grze</button>
 <button id="feedbackButton">💬 Wyślij opinię</button>
-<button id="betaButton">🧪 Wypróbuj wersję BETA</button>
 </div>
 <p class="small-note">Przeskakuj toalety i zdobądź 1000 punktów!</p>
 <div class="kibel-ai" id="kibelAI">
@@ -109,187 +112,875 @@ kbd{padding:3px 7px;border-radius:6px;background:#071727;border:1px solid #fffff
 <h2>❔ Instrukcja gry</h2>
 <div class="content">
 <ol>
-<li>Naciśnij „Rozpocznij grę”.</li><li>Przeskakuj nad każdą nadjeżdżającą toaletą.</li><li>Za każdą ominiętą toaletę otrzymujesz 1 punkt.</li><li>Kolizja z przeszkodą kończy rozgrywkę.</li><li>Celem jest zdobycie 1000 punktów. Rekord jest zapisywany na urządzeniu.</li>
+<li>Naciśnij „Rozpocznij grę”.</li>
+<li>Przeskakuj nad każdą nadjeżdżającą toaletą.</li>
+<li>Za każdą ominiętą toaletę otrzymujesz 1 punkt.</li>
+<li>Kolizja z przeszkodą kończy rozgrywkę.</li>
+<li>Celem jest zdobycie 1000 punktów. Rekord jest zapisywany na urządzeniu.</li>
 </ol>
 <h3>Sterowanie zależnie od urządzenia</h3>
-<ul><li><b>Telefon:</b> dotknij ekranu lub przycisku „SKOK!”.</li><li><b>Tablet:</b> dotknij ekranu lub przycisku „SKOK!”.</li><li><b>Komputer:</b> naciśnij <kbd>Spacja</kbd> albo <kbd>↑</kbd>.</li><li><b>Telewizor:</b> użyj pilota — OK, Enter lub ↑; ← i → przechodzą między opcjami.</li><li><b>Konsola:</b> użyj przycisku potwierdzenia lub strzałki w górę.</li></ul>
-<p><b>Pauza:</b> wybierz przycisk „Pauza” albo naciśnij P lub Esc.</p><p>Wskazówka: wykonuj skok odpowiednio wcześnie. Nie musisz przytrzymywać przycisku.</p>
-</div><div class="actions"><button data-back>← Wróć do menu</button></div>
+<ul>
+<li><b>Telefon:</b> dotknij ekranu lub przycisku „SKOK!”.</li>
+<li><b>Tablet:</b> dotknij ekranu lub przycisku „SKOK!”.</li>
+<li><b>Komputer:</b> naciśnij <kbd>Spacja</kbd> albo <kbd>↑</kbd>.</li>
+<li><b>Telewizor:</b> użyj pilota — OK, Enter lub ↑; ← i → przechodzą między opcjami.</li>
+<li><b>Konsola:</b> użyj przycisku potwierdzenia lub strzałki w górę.</li>
+</ul>
+<p><b>Pauza:</b> wybierz przycisk „Pauza” albo naciśnij P lub Esc.</p>
+<p>Wskazówka: wykonuj skok odpowiednio wcześnie. Nie musisz przytrzymywać przycisku.</p>
+</div>
+<div class="actions"><button data-back>← Wróć do menu</button></div>
 </div>
 </section>
 
 <section class="screen" id="updatesScreen">
 <div class="panel">
-<h2>📋 Dziennik aktualizacji</h2><div class="content">
-<h3>🚽 Wersja 2.0.0.2</h3><p>Nowości i ulepszenia:</p><div class="update-list">
-<div class="update-item">🤖 Dodano Kibel AI — inteligentnego asystenta gry.</div><div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div><div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div><div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Worker.</div><div class="update-item">💾 Dodano zapisywanie i wczytywanie ustawień.</div><div class="update-item">❓ Dodano przykładowe pytania do Kibel AI.</div><div class="update-item">🧪 Dodano przycisk „Wypróbuj wersję BETA”, który prowadzi do otwartej wersji testowej gry.</div>
+<h2>📋 Dziennik aktualizacji</h2>
+<div class="content">
+<h3>🧪 Wersja BETA 2.5.0.0</h3>
+<p>Funkcje udostępnione do testów:</p>
+<div class="update-list">
+<div class="update-item">🌍 Dodano wybór 12 języków, w tym języka koreańskiego.</div>
+<div class="update-item">📝 Testujemy i poprawiamy tłumaczenia menu, instrukcji, ustawień oraz komunikatów gry — mogą występować braki.</div>
+<div class="update-item">🤖 Przygotowano wielojęzyczną obsługę Kibel AI. Odpowiedzi zależą od dostępności połączenia z usługą AI.</div>
+<div class="update-item">🧪 Udostępniono wersję beta wszystkim chętnym, bez rejestracji i zaproszeń.</div>
 </div>
-<h3>🚽 Wersja 2.0.0.1</h3><p>Lista funkcji i ulepszeń gry:</p><div class="update-list">
-<div class="update-item">✨ Ulepszony interfejs w stylu Liquid Glass.</div><div class="update-item">🏙️ Wybór jednego z 8 miast.</div><div class="update-item">🌦️ Wybór pogody: słońce, deszcz, śnieg i mgła.</div><div class="update-item">🌍 Wybór spośród 11 języków.</div><div class="update-item">🔊 Efekty dźwiękowe.</div><div class="update-item">🔉 Regulacja głośności.</div><div class="update-item">📱 Wybór trybu urządzenia.</div><div class="update-item">♿ Opcja dostępności w ustawieniach.</div><div class="update-item">🏆 Zapisywanie najlepszego wyniku.</div><div class="update-item">📊 Aktualizowanie punktacji po każdym przeskoczeniu toalety.</div><div class="update-item">⏸️ Pauza i wznawianie gry.</div><div class="update-item">🔄 Ponowne rozpoczęcie rozgrywki.</div><div class="update-item">🎉 Ekran zwycięstwa po zdobyciu 1000 punktów.</div><div class="update-item">📋 Dziennik aktualizacji.</div><div class="update-item">❔ Rozbudowana instrukcja obsługi.</div>
+
+<h3>🚽 Wersja 2.0.0.2</h3>
+<p>Nowości i ulepszenia:</p>
+<div class="update-list">
+<div class="update-item">🤖 Dodano Kibel AI — inteligentnego asystenta gry.</div>
+<div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div>
+<div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div>
+<div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Worker.</div>
+<div class="update-item">💾 Dodano zapisywanie i wczytywanie ustawień.</div>
+<div class="update-item">❓ Dodano przykładowe pytania do Kibel AI.</div>
 </div>
-<h3>ℹ️ Informacja o funkcjach</h3><div class="update-note">Wybór języka i opcja dostępności są obecne w menu, ale ich pełne działanie nie zostało jeszcze zaimplementowane.</div>
-<h3>Wersja 2.0.0.0.0</h3><ul><li>Rozbudowane menu.</li><li>Wybór języka, miasta i pogody.</li><li>Cel gry: 1000 punktów.</li></ul>
-<h3>Wersja 1.0.0.0.0</h3><ul><li>Pierwsza podstawowa wersja gry.</li><li>Przeskakiwanie toalet i zdobywanie punktów.</li></ul>
-</div><div class="actions"><button data-back>← Wróć do menu</button></div>
+
+<h3>🚽 Wersja 2.0.0.1</h3>
+<p>Lista funkcji i ulepszeń gry:</p>
+<div class="update-list">
+<div class="update-item">✨ Ulepszony interfejs w stylu Liquid Glass.</div>
+<div class="update-item">🏙️ Wybór jednego z 8 miast.</div>
+<div class="update-item">🌦️ Wybór pogody: słońce, deszcz, śnieg i mgła.</div>
+<div class="update-item">🌍 Wybór spośród 11 języków.</div>
+<div class="update-item">🔊 Efekty dźwiękowe.</div>
+<div class="update-item">🔉 Regulacja głośności.</div>
+<div class="update-item">📱 Wybór trybu urządzenia.</div>
+<div class="update-item">♿ Opcja dostępności w ustawieniach.</div>
+<div class="update-item">🏆 Zapisywanie najlepszego wyniku.</div>
+<div class="update-item">📊 Aktualizowanie punktacji po każdym przeskoczeniu toalety.</div>
+<div class="update-item">⏸️ Pauza i wznawianie gry.</div>
+<div class="update-item">🔄 Ponowne rozpoczęcie rozgrywki.</div>
+<div class="update-item">🎉 Ekran zwycięstwa po zdobyciu 1000 punktów.</div>
+<div class="update-item">📋 Dziennik aktualizacji.</div>
+<div class="update-item">❔ Rozbudowana instrukcja obsługi.</div>
+</div>
+<h3>ℹ️ Informacja o funkcjach</h3>
+<div class="update-note">Wersja 2.5.0.0 rozwija obsługę języków. Dostępność nadal wyświetla wizualne ostrzeżenia i nie steruje systemowym TalkBackiem.</div>
+<h3>Wersja 2.0.0.0.0</h3>
+<ul>
+<li>Rozbudowane menu.</li>
+<li>Wybór języka, miasta i pogody.</li>
+<li>Cel gry: 1000 punktów.</li>
+</ul>
+<h3>Wersja 1.0.0.0.0</h3>
+<ul>
+<li>Pierwsza podstawowa wersja gry.</li>
+<li>Przeskakiwanie toalet i zdobywanie punktów.</li>
+</ul>
+</div>
+<div class="actions"><button data-back>← Wróć do menu</button></div>
 </div>
 </section>
 
 <section class="screen" id="settingsScreen">
-<div class="panel"><h2>⚙ Ustawienia</h2><div class="field-grid">
-<label class="field">Język<select id="languageSelect"><option value="pl">Polski</option><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="uk">Українська</option><option value="cs">Čeština</option><option value="ja">日本語</option></select></label>
-<label class="field">Miasto<select id="citySelect"><option value="warsaw">Warszawa</option><option value="newyork">Nowy Jork</option><option value="paris">Paryż</option><option value="tokyo">Tokio</option><option value="london">Londyn</option><option value="dubai">Dubaj</option><option value="rome">Rzym</option><option value="rio">Rio de Janeiro</option></select></label>
-<label class="field">Pogoda<select id="weatherSelect"><option value="sun">Słońce</option><option value="rain">Deszcz</option><option value="snow">Śnieg</option><option value="fog">Mgła</option></select></label>
-<label class="field">Tryb urządzenia<select id="deviceSelect"><option value="phone">Telefon</option><option value="tablet">Tablet</option><option value="computer">Komputer</option><option value="tv">Telewizor</option><option value="console">Konsola</option></select></label>
-<label class="field">Dźwięk<select id="soundSelect"><option value="on">Włączony</option><option value="off">Wyłączony</option></select></label>
-<label class="field">Głośność<select id="volumeSelect"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="1">100%</option></select></label>
-<label class="field">Tryb dostępności<select id="accessSelect"><option value="off">Wyłączony</option><option value="on">Włączony</option></select></label>
+<div class="panel">
+<h2>⚙ Ustawienia</h2>
+<div class="field-grid">
+<label class="field">Język
+<select id="languageSelect">
+<option value="pl">Polski</option>
+<option value="en">English</option>
+<option value="de">Deutsch</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="it">Italiano</option>
+<option value="pt">Português</option>
+<option value="nl">Nederlands</option>
+<option value="uk">Українська</option>
+<option value="cs">Čeština</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+</select>
+</label>
+<label class="field">Miasto
+<select id="citySelect">
+<option value="warsaw">Warszawa</option>
+<option value="newyork">Nowy Jork</option>
+<option value="paris">Paryż</option>
+<option value="tokyo">Tokio</option>
+<option value="london">Londyn</option>
+<option value="dubai">Dubaj</option>
+<option value="rome">Rzym</option>
+<option value="rio">Rio de Janeiro</option>
+</select>
+</label>
+<label class="field">Pogoda
+<select id="weatherSelect">
+<option value="sun">Słońce</option>
+<option value="rain">Deszcz</option>
+<option value="snow">Śnieg</option>
+<option value="fog">Mgła</option>
+</select>
+</label>
+<label class="field">Tryb urządzenia
+<select id="deviceSelect">
+<option value="phone">Telefon</option>
+<option value="tablet">Tablet</option>
+<option value="computer">Komputer</option>
+<option value="tv">Telewizor</option>
+<option value="console">Konsola</option>
+</select>
+</label>
+<label class="field">Dźwięk
+<select id="soundSelect">
+<option value="on">Włączony</option>
+<option value="off">Wyłączony</option>
+</select>
+</label>
+<label class="field">Głośność
+<select id="volumeSelect">
+<option value="0.25">25%</option>
+<option value="0.5">50%</option>
+<option value="0.75" selected>75%</option>
+<option value="1">100%</option>
+</select>
+</label>
+<label class="field">Tryb dostępności
+<select id="accessSelect">
+<option value="off">Wyłączony</option>
+<option value="on">Włączony</option>
+</select>
+</label>
 </div>
 <p class="content">Tryb dostępności pokazuje dodatkowe ostrzeżenie o zbliżającej się przeszkodzie. Nie włącza ani nie wyłącza systemowego TalkBacka.</p>
 <p id="settingsStatus" class="small-note" aria-live="polite">Ustawienia zostaną wczytane automatycznie. Zapisz zmiany przyciskiem poniżej.</p>
-<div class="actions"><button id="saveSettingsButton" type="button">💾 Zapisz ustawienia</button><button id="resetSettingsButton" type="button">↩ Przywróć domyślne</button><button data-back>← Wróć do menu</button></div>
+<div class="actions">
+<button id="saveSettingsButton" type="button">💾 Zapisz ustawienia</button>
+<button id="resetSettingsButton" type="button">↩ Przywróć domyślne</button>
+<button data-back>← Wróć do menu</button>
+</div>
 </div>
 </section>
 
-<section class="screen" id="aboutScreen"><div class="panel"><h2>ⓘ O grze</h2><div class="content"><p>Toaletowy Skoczek to prosta gra zręcznościowa. Twoim zadaniem jest przeskakiwanie toalet. Każda ominięta przeszkoda daje jeden punkt. Spróbuj zdobyć 1000 punktów!</p><p>Wersja: 2.0.0.2</p></div><div class="actions"><button data-back>← Wróć do menu</button></div></div></section>
+<section class="screen" id="aboutScreen">
+<div class="panel">
+<h2>ⓘ O grze</h2>
+<div class="content">
+<p>Toaletowy Skoczek to prosta gra zręcznościowa. Twoim zadaniem jest przeskakiwanie toalet. Każda ominięta przeszkoda daje jeden punkt. Spróbuj zdobyć 1000 punktów!</p>
+<p>Wersja: 2.5.0.0</p>
+</div>
+<div class="actions"><button data-back>← Wróć do menu</button></div>
+</div>
+</section>
 
 <section class="screen" id="gameScreen" aria-label="Gra">
-<canvas id="gameCanvas"></canvas><div class="hud"><div class="hudbox">Wynik: <span id="score">0</span></div><div class="hudbox">Rekord: <span id="best">0</span></div></div>
-<div class="game-controls"><button id="pauseButton">Ⅱ Pauza</button><button id="jumpButton">SKOK!</button></div>
-<div id="overlay"><div class="overlay-panel"><h2 id="overlayTitle">Pauza</h2><p id="overlayText">Gra została wstrzymana.</p><div class="actions"><button id="resumeButton">Wznów</button><button id="restartButton">Od nowa</button><button id="menuButton">Menu</button></div></div></div>
+<canvas id="gameCanvas"></canvas>
+<div class="hud">
+<div class="hudbox">Wynik: <span id="score">0</span></div>
+<div class="hudbox">Rekord: <span id="best">0</span></div>
+</div>
+<div class="game-controls">
+<button id="pauseButton">Ⅱ Pauza</button>
+<button id="jumpButton">SKOK!</button>
+</div>
+<div id="overlay">
+<div class="overlay-panel">
+<h2 id="overlayTitle">Pauza</h2>
+<p id="overlayText">Gra została wstrzymana.</p>
+<div class="actions">
+<button id="resumeButton">Wznów</button>
+<button id="restartButton">Od nowa</button>
+<button id="menuButton">Menu</button>
+</div>
+</div>
+</div>
 </section>
 
 <script>
 (function(){
 "use strict";
+
 var screens=document.querySelectorAll(".screen");
 var gameScreen=document.getElementById("gameScreen");
-function showScreen(id){screens.forEach(function(s){s.classList.remove("active");});var target=document.getElementById(id);if(target)target.classList.add("active");}
-document.querySelectorAll("[data-screen]").forEach(function(b){b.addEventListener("click",function(){showScreen(b.getAttribute("data-screen"));});});
-document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){showScreen("menuScreen");});});
 
-var canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d");
-var scoreEl=document.getElementById("score"),bestEl=document.getElementById("best");
-var overlay=document.getElementById("overlay"),overlayTitle=document.getElementById("overlayTitle"),overlayText=document.getElementById("overlayText");
+function showScreen(id){
+screens.forEach(function(s){s.classList.remove("active");});
+var target=document.getElementById(id);
+if(target)target.classList.add("active");
+}
+
+document.querySelectorAll("[data-screen]").forEach(function(b){
+b.addEventListener("click",function(){
+showScreen(b.getAttribute("data-screen"));
+});
+});
+
+document.querySelectorAll("[data-back]").forEach(function(b){
+b.addEventListener("click",function(){
+showScreen("menuScreen");
+});
+});
+
+var canvas=document.getElementById("gameCanvas");
+var ctx=canvas.getContext("2d");
+var scoreEl=document.getElementById("score");
+var bestEl=document.getElementById("best");
+var overlay=document.getElementById("overlay");
+var overlayTitle=document.getElementById("overlayTitle");
+var overlayText=document.getElementById("overlayText");
+
 var KIBEL_AI_URL="https://snowy-silence-d8f6.creeperekofficial2026.workers.dev";
+
 var score=0,best=0,running=false,paused=false,gameOver=false,frame=0,speed=3.8,ground=0;
 var player,obstacles=[],lastTime=0,raf=0;
-try{best=Number(localStorage.getItem("toaletowySkoczekRecord")||0)||0;}catch(e){best=0;}
+
+try{
+best=Number(localStorage.getItem("toaletowySkoczekRecord")||0)||0;
+}catch(e){best=0;}
+
 bestEl.textContent=best;
+
 var audioCtx=null;
+
 function sound(freq,duration,type){
 if(document.getElementById("soundSelect").value==="off")return;
-try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
-var o=audioCtx.createOscillator(),g=audioCtx.createGain(),v=Number(document.getElementById("volumeSelect").value);
-o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.08*v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
-o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
+try{
+audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==="suspended")audioCtx.resume();
+var o=audioCtx.createOscillator();
+var g=audioCtx.createGain();
+var v=Number(document.getElementById("volumeSelect").value);
+o.type=type||"sine";
+o.frequency.value=freq;
+g.gain.setValueAtTime(.08*v,audioCtx.currentTime);
+g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+o.connect(g);
+g.connect(audioCtx.destination);
+o.start();
+o.stop(audioCtx.currentTime+duration);
+}catch(e){}
 }
-function resize(){var dpr=Math.min(window.devicePixelRatio||1,2),w=gameScreen.clientWidth,h=gameScreen.clientHeight;canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);ground=h-75;if(player)player.y=Math.min(player.y,ground-player.h);}
+
+function resize(){
+var dpr=Math.min(window.devicePixelRatio||1,2);
+var w=gameScreen.clientWidth,h=gameScreen.clientHeight;
+canvas.width=Math.max(1,Math.floor(w*dpr));
+canvas.height=Math.max(1,Math.floor(h*dpr));
+ctx.setTransform(dpr,0,0,dpr,0,0);
+ground=h-75;
+if(player)player.y=Math.min(player.y,ground-player.h);
+}
+
 window.addEventListener("resize",resize);
-function reset(){var w=gameScreen.clientWidth,h=gameScreen.clientHeight;score=0;frame=0;speed=3.8;ground=h-75;player={x:Math.max(45,w*.12),y:ground-58,w:44,h:58,vy:0,onGround:true};obstacles=[];scoreEl.textContent="0";bestEl.textContent=String(best);gameOver=false;paused=false;running=true;overlay.classList.remove("show");lastTime=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
-function start(){showScreen("gameScreen");resize();reset();sound(660,.08);}
-function jump(){if(!running||paused||gameOver)return;if(player.onGround){player.vy=-15.5;player.onGround=false;sound(520,.09,"triangle");}}
-function pause(){if(!running||gameOver)return;paused=true;running=false;overlayTitle.textContent="Pauza";overlayText.textContent="Gra została wstrzymana.";document.getElementById("resumeButton").style.display="";overlay.classList.add("show");}
-function resume(){if(gameOver)return;paused=false;running=true;overlay.classList.remove("show");lastTime=0;raf=requestAnimationFrame(loop);}
-function endGame(){if(gameOver)return;running=false;gameOver=true;overlayTitle.textContent=score>=1000?"🎉 Wygrana!":"Koniec gry";overlayText.textContent=score>=1000?"Gratulacje! Zdobyto 1000 punktów.":"Twój wynik: "+score+" punktów.";document.getElementById("resumeButton").style.display="none";overlay.classList.add("show");sound(150,.35,"sawtooth");}
-function addObstacle(){var h=39+Math.random()*7;obstacles.push({x:gameScreen.clientWidth+20,y:ground-h,w:42,h:h,passed:false});}
-function drawBackground(w,h){
-var city=document.getElementById("citySelect").value,colors={warsaw:"#38516b",newyork:"#344b67",paris:"#4b526d",tokyo:"#394d69",london:"#45566b",dubai:"#5c536b",rome:"#5b5265",rio:"#35606a"};
-ctx.fillStyle="#8bb4d2";ctx.fillRect(0,0,w,h);ctx.fillStyle=colors[city]||"#38516b";
-for(var i=0;i<12;i++){var bw=35+(i%4)*15,bh=65+(i%5)*20,x=((i*95-frame*speed*.22)%(w+100)+w+100)%(w+100)-50;ctx.fillRect(x,ground-bh-5,bw,bh);}
-ctx.fillStyle="#314d39";ctx.fillRect(0,ground,w,h-ground);ctx.fillStyle="#8bb4d2";ctx.fillRect(0,ground,w,5);
-var weather=document.getElementById("weatherSelect").value;
-if(weather==="rain"){ctx.strokeStyle="#d6eaff88";for(var r=0;r<40;r++){var rx=(r*71+frame*4)%w,ry=(r*37+frame*7)%ground;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-5,ry+12);ctx.stroke();}}
-else if(weather==="snow"){ctx.fillStyle="#fff";for(var s=0;s<28;s++){ctx.beginPath();ctx.arc((s*83+frame*.5)%w,(s*47+frame)%ground,2,0,Math.PI*2);ctx.fill();}}
-else if(weather==="fog"){ctx.fillStyle="#dce8ed55";ctx.fillRect(0,ground-140,w,100);}
+
+function reset(){
+var w=gameScreen.clientWidth,h=gameScreen.clientHeight;
+score=0;
+frame=0;
+speed=3.8;
+ground=h-75;
+player={x:Math.max(45,w*.12),y:ground-58,w:44,h:58,vy:0,onGround:true};
+obstacles=[];
+scoreEl.textContent="0";
+bestEl.textContent=String(best);
+gameOver=false;
+paused=false;
+running=true;
+overlay.classList.remove("show");
+lastTime=0;
+cancelAnimationFrame(raf);
+raf=requestAnimationFrame(loop);
 }
-function drawToilet(o){ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle="#f5f7fa";ctx.strokeStyle="#8a9baa";ctx.lineWidth=2;ctx.fillRect(9,0,24,20);ctx.beginPath();ctx.ellipse(21,27,21,12,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#d9e1e9";ctx.beginPath();ctx.moveTo(5,27);ctx.lineTo(10,39);ctx.lineTo(32,39);ctx.lineTo(38,27);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();}
-function drawPlayer(){ctx.fillStyle="#ffd36b";ctx.fillRect(player.x,player.y,player.w,player.h);ctx.fillStyle="#263b54";ctx.fillRect(player.x+28,player.y+13,6,6);ctx.fillStyle="#fff";ctx.fillRect(player.x+8,player.y+player.h-5,12,5);ctx.fillRect(player.x+28,player.y+player.h-5,12,5);}
+
+function start(){
+showScreen("gameScreen");
+resize();
+reset();
+sound(660,.08);
+}
+
+function jump(){
+if(!running||paused||gameOver)return;
+if(player.onGround){
+player.vy=-15.5;
+player.onGround=false;
+sound(520,.09,"triangle");
+}
+}
+
+function pause(){
+if(!running||gameOver)return;
+paused=true;
+running=false;
+overlayTitle.textContent="Pauza";
+overlayText.textContent="Gra została wstrzymana.";
+document.getElementById("resumeButton").style.display="";
+overlay.classList.add("show");
+}
+
+function resume(){
+if(gameOver)return;
+paused=false;
+running=true;
+overlay.classList.remove("show");
+lastTime=0;
+raf=requestAnimationFrame(loop);
+}
+
+function endGame(){
+if(gameOver)return;
+running=false;
+gameOver=true;
+overlayTitle.textContent=score>=1000?"🎉 Wygrana!":"Koniec gry";
+overlayText.textContent=score>=1000?"Gratulacje! Zdobyto 1000 punktów.":"Twój wynik: "+score+" punktów.";
+document.getElementById("resumeButton").style.display="none";
+overlay.classList.add("show");
+sound(150,.35,"sawtooth");
+}
+
+function addObstacle(){
+var h=39+Math.random()*7;
+obstacles.push({x:gameScreen.clientWidth+20,y:ground-h,w:42,h:h,passed:false});
+}
+
+function drawBackground(w,h){
+var city=document.getElementById("citySelect").value;
+var colors={
+warsaw:"#38516b",newyork:"#344b67",paris:"#4b526d",tokyo:"#394d69",
+london:"#45566b",dubai:"#5c536b",rome:"#5b5265",rio:"#35606a"
+};
+ctx.fillStyle="#8bb4d2";
+ctx.fillRect(0,0,w,h);
+ctx.fillStyle=colors[city]||"#38516b";
+for(var i=0;i<12;i++){
+var bw=35+(i%4)*15;
+var bh=65+(i%5)*20;
+var x=((i*95-frame*speed*.22)%(w+100)+w+100)%(w+100)-50;
+ctx.fillRect(x,ground-bh-5,bw,bh);
+}
+ctx.fillStyle="#314d39";
+ctx.fillRect(0,ground,w,h-ground);
+ctx.fillStyle="#8bb4d2";
+ctx.fillRect(0,ground,w,5);
+
+var weather=document.getElementById("weatherSelect").value;
+
+if(weather==="rain"){
+ctx.strokeStyle="#d6eaff88";
+for(var r=0;r<40;r++){
+var rx=(r*71+frame*4)%w;
+var ry=(r*37+frame*7)%ground;
+ctx.beginPath();
+ctx.moveTo(rx,ry);
+ctx.lineTo(rx-5,ry+12);
+ctx.stroke();
+}
+}
+else if(weather==="snow"){
+ctx.fillStyle="#fff";
+for(var s=0;s<28;s++){
+ctx.beginPath();
+ctx.arc((s*83+frame*.5)%w,(s*47+frame)%ground,2,0,Math.PI*2);
+ctx.fill();
+}
+}
+else if(weather==="fog"){
+ctx.fillStyle="#dce8ed55";
+ctx.fillRect(0,ground-140,w,100);
+}
+}
+
+function drawToilet(o){
+ctx.save();
+ctx.translate(o.x,o.y);
+ctx.fillStyle="#f5f7fa";
+ctx.strokeStyle="#8a9baa";
+ctx.lineWidth=2;
+ctx.fillRect(9,0,24,20);
+ctx.beginPath();
+ctx.ellipse(21,27,21,12,0,0,Math.PI*2);
+ctx.fill();
+ctx.stroke();
+ctx.fillStyle="#d9e1e9";
+ctx.beginPath();
+ctx.moveTo(5,27);
+ctx.lineTo(10,39);
+ctx.lineTo(32,39);
+ctx.lineTo(38,27);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+ctx.restore();
+}
+
+function drawPlayer(){
+ctx.fillStyle="#ffd36b";
+ctx.fillRect(player.x,player.y,player.w,player.h);
+ctx.fillStyle="#263b54";
+ctx.fillRect(player.x+28,player.y+13,6,6);
+ctx.fillStyle="#fff";
+ctx.fillRect(player.x+8,player.y+player.h-5,12,5);
+ctx.fillRect(player.x+28,player.y+player.h-5,12,5);
+}
+
 function loop(time){
-if(!running)return;var dt=lastTime?Math.min((time-lastTime)/16.67,2):1;lastTime=time;frame+=dt;var w=gameScreen.clientWidth,h=gameScreen.clientHeight;
-ctx.clearRect(0,0,w,h);drawBackground(w,h);player.vy+=.82*dt;player.y+=player.vy*dt;
-if(player.y+player.h>=ground){player.y=ground-player.h;player.vy=0;player.onGround=true;}
+if(!running)return;
+var dt=lastTime?Math.min((time-lastTime)/16.67,2):1;
+lastTime=time;
+frame+=dt;
+var w=gameScreen.clientWidth,h=gameScreen.clientHeight;
+ctx.clearRect(0,0,w,h);
+drawBackground(w,h);
+player.vy+=.82*dt;
+player.y+=player.vy*dt;
+
+if(player.y+player.h>=ground){
+player.y=ground-player.h;
+player.vy=0;
+player.onGround=true;
+}
+
 if(frame%Math.max(48,Math.floor(92-speed*3))<dt)addObstacle();
-obstacles.forEach(function(o){o.x-=speed*dt;drawToilet(o);
-if(!o.passed&&o.x+o.w<player.x){o.passed=true;score++;scoreEl.textContent=String(score);if(score>best){best=score;bestEl.textContent=String(best);try{localStorage.setItem("toaletowySkoczekRecord",String(best));}catch(e){}}if(score>=1000)endGame();}
-var px=player.x+5,py=player.y+5,pw=player.w-10,ph=player.h-5;if(px<o.x+o.w-5&&px+pw>o.x+5&&py<o.y+o.h-4&&py+ph>o.y+8)endGame();
+
+obstacles.forEach(function(o){
+o.x-=speed*dt;
+drawToilet(o);
+
+if(!o.passed&&o.x+o.w<player.x){
+o.passed=true;
+score++;
+scoreEl.textContent=String(score);
+
+if(score>best){
+best=score;
+bestEl.textContent=String(best);
+try{localStorage.setItem("toaletowySkoczekRecord",String(best));}catch(e){}
+}
+
+if(score>=1000)endGame();
+}
+
+var px=player.x+5,py=player.y+5,pw=player.w-10,ph=player.h-5;
+if(px<o.x+o.w-5&&px+pw>o.x+5&&py<o.y+o.h-4&&py+ph>o.y+8)endGame();
 });
-obstacles=obstacles.filter(function(o){return o.x+o.w>-10;});drawPlayer();if(running)raf=requestAnimationFrame(loop);
+
+obstacles=obstacles.filter(function(o){return o.x+o.w>-10;});
+drawPlayer();
+if(running)raf=requestAnimationFrame(loop);
 }
 
 /* KIBEL AI: czat, przykładowe pytania i połączenie z Workerem */
-var aiChat=document.getElementById("kibelAIChat"),aiInput=document.getElementById("kibelAIInput");
-var aiStatus=document.getElementById("kibelAIStatus"),aiSend=document.getElementById("kibelAISend"),aiMic=document.getElementById("kibelAIMicrophone");
-var examplesButton=document.getElementById("kibelAIExamples"),examplesList=document.getElementById("kibelAIExamplesList");
+var aiChat=document.getElementById("kibelAIChat");
+var aiInput=document.getElementById("kibelAIInput");
+var aiStatus=document.getElementById("kibelAIStatus");
+var aiSend=document.getElementById("kibelAISend");
+var aiMic=document.getElementById("kibelAIMicrophone");
+var examplesButton=document.getElementById("kibelAIExamples");
+var examplesList=document.getElementById("kibelAIExamplesList");
 var aiBusy=false,aiHistory=[];
-function aiAddMessage(text,who){var el=document.createElement("div");el.className="kibel-ai-message "+who;el.textContent=text;aiChat.appendChild(el);aiChat.scrollTop=aiChat.scrollHeight;}
+
+function aiAddMessage(text,who){
+var el=document.createElement("div");
+el.className="kibel-ai-message "+who;
+el.textContent=text;
+aiChat.appendChild(el);
+aiChat.scrollTop=aiChat.scrollHeight;
+}
+
 function localAnswer(message){
 var q=message.toLowerCase();
-if(q.includes("dzięki czemu")&&q.includes("powstał")||q.includes("jak powstał kibel ai"))return "Kibel AI powstał jako asystent gry Toaletowy Skoczek. Strona wysyła pytania do skonfigurowanego serwera Cloudflare Worker. Nie mogę potwierdzić dokładnej nazwy modelu AI bez sprawdzenia konfiguracji Workera.";
-if(q.includes("opini"))return "Aby wysłać opinię, naciśnij w menu gry przycisk „Wyślij opinię”. Otworzy się strona formularza opinii.";
-if(q.includes("ustawien"))return "Otwórz „Ustawienia”, wybierz interesujące Cię opcje, a następnie naciśnij „Zapisz ustawienia”.";
-if(q.includes("1000")||q.includes("punkt"))return "Za każdą ominiętą toaletę otrzymujesz 1 punkt. Przeskakuj przeszkody, aby dotrzeć do 1000 punktów.";
-if(q.includes("dźwięk")||q.includes("glos")||q.includes("głoś"))return "W „Ustawieniach” wybierz Dźwięk: Włączony oraz ustaw preferowaną głośność. Zapisz zmiany.";
-if(q.includes("rekord"))return "Najlepszy wynik jest zapisywany w pamięci lokalnej przeglądarki na tym urządzeniu.";
-if(q.includes("komputer")||q.includes("sterow"))return "Na komputerze skacz klawiszem Spacja albo strzałką w górę. Pauzę włączysz klawiszem P lub Esc.";
-if(q.includes("nowego")||q.includes("2.0.0.2"))return "W wersji 2.0.0.2 dodano Kibel AI, czat, obsługę mikrofonu w zgodnych przeglądarkach, przykładowe pytania oraz zapisywanie ustawień.";
+if(q.includes("dzięki czemu")&&q.includes("powstał")||q.includes("jak powstał kibel ai"))
+return "Kibel AI powstał jako asystent gry Toaletowy Skoczek. Strona wysyła pytania do skonfigurowanego serwera Cloudflare Worker. Nie mogę potwierdzić dokładnej nazwy modelu AI bez sprawdzenia konfiguracji Workera.";
+if(q.includes("opini"))
+return "Aby wysłać opinię, naciśnij w menu gry przycisk „Wyślij opinię”. Otworzy się strona formularza opinii.";
+if(q.includes("ustawien"))
+return "Otwórz „Ustawienia”, wybierz interesujące Cię opcje, a następnie naciśnij „Zapisz ustawienia”.";
+if(q.includes("1000")||q.includes("punkt"))
+return "Za każdą ominiętą toaletę otrzymujesz 1 punkt. Przeskakuj przeszkody, aby dotrzeć do 1000 punktów.";
+if(q.includes("dźwięk")||q.includes("glos")||q.includes("głoś"))
+return "W „Ustawieniach” wybierz Dźwięk: Włączony oraz ustaw preferowaną głośność. Zapisz zmiany.";
+if(q.includes("rekord"))
+return "Najlepszy wynik jest zapisywany w pamięci lokalnej przeglądarki na tym urządzeniu.";
+if(q.includes("komputer")||q.includes("sterow"))
+return "Na komputerze skacz klawiszem Spacja albo strzałką w górę. Pauzę włączysz klawiszem P lub Esc.";
+if(q.includes("nowego")||q.includes("2.0.0.2"))
+return "Wersja 2.5.0.0 rozszerza obsługę języków do 12, dodaje koreański i rozwija wielojęzyczną obsługę Kibel AI.";
 return null;
 }
+
 async function askKibelAI(){
-var message=aiInput.value.trim();if(!message||aiBusy)return;
-aiInput.value="";aiAddMessage(message,"user");aiBusy=true;aiSend.disabled=true;aiStatus.textContent="Kibel AI przygotowuje odpowiedź...";
-var local=localAnswer(message);
-if(local){aiAddMessage(local,"bot");aiHistory.push({role:"user",content:message},{role:"assistant",content:local});aiHistory=aiHistory.slice(-12);aiBusy=false;aiSend.disabled=false;aiStatus.textContent="Odpowiedź z lokalnej pomocy gry.";return;}
-try{
-var response=await fetch(KIBEL_AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message,history:aiHistory})});
-var data=await response.json();if(!response.ok)throw new Error(data.error||"Błąd połączenia ("+response.status+").");
-if(!data.answer)throw new Error("Serwer nie zwrócił odpowiedzi.");
-aiAddMessage(data.answer,"bot");aiHistory.push({role:"user",content:message},{role:"assistant",content:data.answer});aiHistory=aiHistory.slice(-12);aiStatus.textContent="Odpowiedź otrzymana.";
-}catch(error){aiAddMessage("Nie udało się połączyć z Kibel AI. Sprawdź połączenie i spróbuj ponownie.","bot");aiStatus.textContent="Błąd połączenia z asystentem.";}
-finally{aiBusy=false;aiSend.disabled=false;}
+var message=aiInput.value.trim();
+if(!message||aiBusy)return;
+
+aiInput.value="";
+aiAddMessage(message,"user");
+aiBusy=true;
+aiSend.disabled=true;
+aiStatus.textContent=tr("aiThinking");
+
+var activeLanguage=document.getElementById("languageSelect").value;
+var local=activeLanguage==="pl"?localAnswer(message):null;
+
+if(local){
+aiAddMessage(local,"bot");
+aiHistory.push({role:"user",content:message},{role:"assistant",content:local});
+aiHistory=aiHistory.slice(-12);
+aiBusy=false;
+aiSend.disabled=false;
+aiStatus.textContent="Odpowiedź z lokalnej pomocy gry.";
+return;
 }
+
+try{
+var response=await fetch(KIBEL_AI_URL,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+message:message,
+history:aiHistory,
+language:activeLanguage,
+version:"2.5.0.0",
+systemPrompt:"You are Kibel AI, the assistant of Toaletowy Skoczek version 2.5.0.0. The game supports Polish, English, German, Spanish, French, Italian, Portuguese, Dutch, Ukrainian, Czech, Japanese and Korean. Always answer in the language selected by the user (language code: "+activeLanguage+"). If the user writes in another supported language, answer in that language. Understand and respond naturally in all 12 supported languages. Do not claim features that are not implemented. The game goal is 1000 points; each passed toilet gives 1 point. Settings include language, city, weather, device, sound, volume and accessibility. The high score is saved locally. Preserve conversation context from history."
+})
+});
+
+var data=await response.json();
+if(!response.ok)throw new Error(data.error||"Błąd połączenia ("+response.status+").");
+if(!data.answer)throw new Error("Serwer nie zwrócił odpowiedzi.");
+
+aiAddMessage(data.answer,"bot");
+aiHistory.push({role:"user",content:message},{role:"assistant",content:data.answer});
+aiHistory=aiHistory.slice(-12);
+aiStatus.textContent="Odpowiedź otrzymana.";
+
+}catch(error){
+aiAddMessage("Nie udało się połączyć z Kibel AI. Sprawdź połączenie i spróbuj ponownie.","bot");
+aiStatus.textContent="Błąd połączenia z asystentem.";
+}
+finally{
+aiBusy=false;
+aiSend.disabled=false;
+}
+}
+
 aiSend.addEventListener("click",askKibelAI);
-aiInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();askKibelAI();}});
-examplesButton.addEventListener("click",function(){var open=examplesList.style.display!=="flex";examplesList.style.display=open?"flex":"none";examplesButton.setAttribute("aria-expanded",String(open));});
-document.querySelectorAll(".ai-example").forEach(function(button){button.addEventListener("click",function(){if(aiBusy)return;aiInput.value=button.textContent;askKibelAI();});});
+
+aiInput.addEventListener("keydown",function(e){
+if(e.key==="Enter"){
+e.preventDefault();
+askKibelAI();
+}
+});
+
+examplesButton.addEventListener("click",function(){
+var open=examplesList.style.display!=="flex";
+examplesList.style.display=open?"flex":"none";
+examplesButton.setAttribute("aria-expanded",String(open));
+});
+
+document.querySelectorAll(".ai-example").forEach(function(button){
+button.addEventListener("click",function(){
+if(aiBusy)return;
+aiInput.value=button.textContent;
+askKibelAI();
+});
+});
+
 var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRecognition){var recognition=new SpeechRecognition();recognition.lang="pl-PL";recognition.interimResults=false;recognition.maxAlternatives=1;
-recognition.onstart=function(){aiStatus.textContent="Słucham...";aiMic.disabled=true;};
-recognition.onresult=function(event){aiInput.value=event.results[0][0].transcript;aiStatus.textContent="Rozpoznano mowę. Wysyłam wiadomość...";askKibelAI();};
-recognition.onerror=function(){aiStatus.textContent="Nie udało się rozpoznać mowy. Możesz napisać wiadomość.";};
-recognition.onend=function(){aiMic.disabled=false;};aiMic.addEventListener("click",function(){try{recognition.start();}catch(e){aiStatus.textContent="Mikrofon jest już uruchomiony.";}});}
-else{aiMic.addEventListener("click",function(){aiStatus.textContent="Ta przeglądarka nie obsługuje rozpoznawania mowy. Możesz korzystać z czatu tekstowego.";});}
+
+if(SpeechRecognition){
+var recognition=new SpeechRecognition();
+recognition.lang=({pl:"pl-PL",en:"en-US",de:"de-DE",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-IT",nl:"nl-NL",uk:"uk-UA",cs:"cs-CZ",ja:"ja-JP",ko:"ko-KR"})[document.getElementById("languageSelect").value]||"pl-PL";
+recognition.interimResults=false;
+recognition.maxAlternatives=1;
+
+recognition.onstart=function(){
+aiStatus.textContent="Słucham...";
+aiMic.disabled=true;
+};
+
+recognition.onresult=function(event){
+aiInput.value=event.results[0][0].transcript;
+aiStatus.textContent="Rozpoznano mowę. Wysyłam wiadomość...";
+askKibelAI();
+};
+
+recognition.onerror=function(){
+aiStatus.textContent="Nie udało się rozpoznać mowy. Możesz napisać wiadomość.";
+};
+
+recognition.onend=function(){
+aiMic.disabled=false;
+};
+
+aiMic.addEventListener("click",function(){
+recognition.lang=({pl:"pl-PL",en:"en-US",de:"de-DE",es:"es-ES",fr:"fr-FR",it:"it-IT",pt:"pt-PT",nl:"nl-NL",uk:"uk-UA",cs:"cs-CZ",ja:"ja-JP",ko:"ko-KR"})[document.getElementById("languageSelect").value]||"pl-PL";
+try{recognition.start();}
+catch(e){aiStatus.textContent="Mikrofon jest już uruchomiony.";}
+});
+}
+else{
+aiMic.addEventListener("click",function(){
+aiStatus.textContent="Ta przeglądarka nie obsługuje rozpoznawania mowy. Możesz korzystać z czatu tekstowego.";
+});
+}
 
 document.getElementById("startButton").addEventListener("click",start);
-document.getElementById("feedbackButton").addEventListener("click",function(){window.location.href="https://lubiekiblegry.github.io/feedback/";});
-document.getElementById("betaButton").addEventListener("click",function(){window.location.href="https://lubiekiblegry.github.io/toaletowyskoczek/beta";});
+
+document.getElementById("feedbackButton").addEventListener("click",function(){
+window.location.href="https://lubiekiblegry.github.io/feedback/";
+});
+
 document.getElementById("jumpButton").addEventListener("click",jump);
 document.getElementById("pauseButton").addEventListener("click",pause);
 document.getElementById("resumeButton").addEventListener("click",resume);
 document.getElementById("restartButton").addEventListener("click",function(){reset();});
-document.getElementById("menuButton").addEventListener("click",function(){running=false;paused=false;overlay.classList.remove("show");showScreen("menuScreen");});
-gameScreen.addEventListener("pointerdown",function(e){if(e.target===canvas)jump();});
-window.addEventListener("keydown",function(e){var key=e.key;
-if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(key)>=0)e.preventDefault();
-if(!gameScreen.classList.contains("active")){if(key==="Enter"||key===" "){var focused=document.activeElement;if(focused&&focused.tagName==="BUTTON")focused.click();}return;}
-if(key===" "||key==="ArrowUp"||key==="Enter"||key.toLowerCase()==="a")jump();
-else if(key.toLowerCase()==="p"||key==="Escape"||key==="Backspace"){if(paused)resume();else pause();}
-else if(key==="ArrowLeft"||key==="ArrowRight"){var buttons=Array.prototype.slice.call(document.querySelectorAll("#gameScreen button")),i=buttons.indexOf(document.activeElement);buttons[(i+(key==="ArrowRight"?1:buttons.length-1))%buttons.length].focus();}
+
+document.getElementById("menuButton").addEventListener("click",function(){
+running=false;
+paused=false;
+overlay.classList.remove("show");
+showScreen("menuScreen");
 });
+
+gameScreen.addEventListener("pointerdown",function(e){
+if(e.target===canvas)jump();
+});
+
+window.addEventListener("keydown",function(e){
+var key=e.key;
+if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(key)>=0)e.preventDefault();
+
+if(!gameScreen.classList.contains("active")){
+if(key==="Enter"||key===" "){
+var focused=document.activeElement;
+if(focused&&focused.tagName==="BUTTON")focused.click();
+}
+return;
+}
+
+if(key===" "||key==="ArrowUp"||key==="Enter"||key.toLowerCase()==="a")jump();
+else if(key.toLowerCase()==="p"||key==="Escape"||key==="Backspace"){
+if(paused)resume();
+else pause();
+}
+else if(key==="ArrowLeft"||key==="ArrowRight"){
+var buttons=Array.prototype.slice.call(document.querySelectorAll("#gameScreen button"));
+var i=buttons.indexOf(document.activeElement);
+buttons[(i+(key==="ArrowRight"?1:buttons.length-1))%buttons.length].focus();
+}
+});
+
+/* WIELOJEZYCZNY INTERFEJS 2.5.0.0 */
+var translations={
+pl:{start:"▶ Rozpocznij grę",instructions:"❔ Instrukcja",updates:"📋 Log aktualizacji",settings:"⚙ Ustawienia",about:"ⓘ O grze",feedback:"💬 Wyślij opinię",tagline:"Przeskakuj toalety i zdobądź 1000 punktów!",aiTitle:"🤖 Zapytaj się Kibel AI",aiSub:"Asystent gry Toaletowy Skoczek",aiHello:"Cześć! Jestem Kibel AI. Mogę pomóc Ci w sprawach gry. 🚽",placeholder:"Napisz wiadomość...",send:"Wyślij",examples:"❓ Przykładowe pytania",language:"Język",city:"Miasto",weather:"Pogoda",device:"Tryb urządzenia",sound:"Dźwięk",volume:"Głośność",access:"Tryb dostępności",save:"💾 Zapisz ustawienia",reset:"↩ Przywróć domyślne",back:"← Wróć do menu",score:"Wynik:",best:"Rekord:",pause:"Ⅱ Pauza",jump:"SKOK!",resume:"Wznów",restart:"Od nowa",menu:"Menu",aiThinking:"Kibel AI przygotowuje odpowiedź...",ready:"Asystent gry jest gotowy.",saved:"✅ Ustawienia zapisane!",resetDone:"↩ Przywrócono ustawienia domyślne.",on:"Włączony",off:"Wyłączony",phone:"Telefon",tablet:"Tablet",computer:"Komputer",tv:"Telewizor",console:"Konsola",sun:"Słońce",rain:"Deszcz",snow:"Śnieg",fog:"Mgła",accessText:"Tryb dostępności pokazuje dodatkowe ostrzeżenie o zbliżającej się przeszkodzie. Nie włącza ani nie wyłącza systemowego TalkBacka."},
+en:{start:"▶ Start game",instructions:"❔ Instructions",updates:"📋 Update log",settings:"⚙ Settings",about:"ⓘ About",feedback:"💬 Send feedback",tagline:"Jump over toilets and score 1000 points!",aiTitle:"🤖 Ask Kibel AI",aiSub:"Toaletowy Skoczek game assistant",aiHello:"Hi! I'm Kibel AI. I can help you with the game. 🚽",placeholder:"Type a message...",send:"Send",examples:"❓ Example questions",language:"Language",city:"City",weather:"Weather",device:"Device mode",sound:"Sound",volume:"Volume",access:"Accessibility mode",save:"💾 Save settings",reset:"↩ Restore defaults",back:"← Back to menu",score:"Score:",best:"Best:",pause:"Ⅱ Pause",jump:"JUMP!",resume:"Resume",restart:"Restart",menu:"Menu",aiThinking:"Kibel AI is preparing an answer...",ready:"Game assistant is ready.",saved:"✅ Settings saved!",resetDone:"↩ Default settings restored.",on:"On",off:"Off",phone:"Phone",tablet:"Tablet",computer:"Computer",tv:"TV",console:"Console",sun:"Sunny",rain:"Rain",snow:"Snow",fog:"Fog",accessText:"Accessibility mode displays an additional warning when an obstacle approaches. It does not control Android TalkBack."},
+de:{start:"▶ Spiel starten",instructions:"❔ Anleitung",updates:"📋 Änderungsprotokoll",settings:"⚙ Einstellungen",about:"ⓘ Über das Spiel",feedback:"💬 Feedback senden",tagline:"Springe über Toiletten und erreiche 1000 Punkte!",aiTitle:"🤖 Kibel AI fragen",aiSub:"Spielassistent von Toaletowy Skoczek",aiHello:"Hallo! Ich bin Kibel AI. Ich helfe dir beim Spiel. 🚽",placeholder:"Nachricht eingeben...",send:"Senden",examples:"❓ Beispielfragen",language:"Sprache",city:"Stadt",weather:"Wetter",device:"Gerätemodus",sound:"Ton",volume:"Lautstärke",access:"Barrierefreiheit",save:"💾 Einstellungen speichern",reset:"↩ Standard wiederherstellen",back:"← Zurück zum Menü",score:"Punkte:",best:"Rekord:",pause:"Ⅱ Pause",jump:"SPRINGEN!",resume:"Weiter",restart:"Neu starten",menu:"Menü",aiThinking:"Kibel AI bereitet eine Antwort vor...",ready:"Spielassistent ist bereit.",saved:"✅ Einstellungen gespeichert!",resetDone:"↩ Standardeinstellungen wiederhergestellt.",on:"Ein",off:"Aus",phone:"Telefon",tablet:"Tablet",computer:"Computer",tv:"Fernseher",console:"Konsole",sun:"Sonne",rain:"Regen",snow:"Schnee",fog:"Nebel",accessText:"Der Barrierefreiheitsmodus zeigt eine zusätzliche Warnung vor Hindernissen. Er steuert Android TalkBack nicht."},
+es:{start:"▶ Empezar juego",instructions:"❔ Instrucciones",updates:"📋 Registro de cambios",settings:"⚙ Ajustes",about:"ⓘ Acerca del juego",feedback:"💬 Enviar opinión",tagline:"¡Salta las tazas y consigue 1000 puntos!",aiTitle:"🤖 Pregunta a Kibel AI",aiSub:"Asistente de Toaletowy Skoczek",aiHello:"¡Hola! Soy Kibel AI. Puedo ayudarte con el juego. 🚽",placeholder:"Escribe un mensaje...",send:"Enviar",examples:"❓ Preguntas de ejemplo",language:"Idioma",city:"Ciudad",weather:"Tiempo",device:"Modo de dispositivo",sound:"Sonido",volume:"Volumen",access:"Accesibilidad",save:"💾 Guardar ajustes",reset:"↩ Restaurar valores",back:"← Volver al menú",score:"Puntos:",best:"Récord:",pause:"Ⅱ Pausa",jump:"¡SALTAR!",resume:"Continuar",restart:"Reiniciar",menu:"Menú",aiThinking:"Kibel AI está preparando una respuesta...",ready:"El asistente está listo.",saved:"✅ ¡Ajustes guardados!",resetDone:"↩ Ajustes predeterminados restaurados.",on:"Activado",off:"Desactivado",phone:"Teléfono",tablet:"Tableta",computer:"Ordenador",tv:"Televisión",console:"Consola",sun:"Sol",rain:"Lluvia",snow:"Nieve",fog:"Niebla",accessText:"La accesibilidad muestra una advertencia adicional cuando se acerca un obstáculo. No controla TalkBack de Android."},
+fr:{start:"▶ Commencer",instructions:"❔ Instructions",updates:"📋 Journal des mises à jour",settings:"⚙ Paramètres",about:"ⓘ À propos",feedback:"💬 Envoyer un avis",tagline:"Saute les toilettes et atteins 1000 points !",aiTitle:"🤖 Demander à Kibel AI",aiSub:"Assistant du jeu Toaletowy Skoczek",aiHello:"Salut ! Je suis Kibel AI. Je peux t'aider avec le jeu. 🚽",placeholder:"Écris un message...",send:"Envoyer",examples:"❓ Questions exemples",language:"Langue",city:"Ville",weather:"Météo",device:"Mode appareil",sound:"Son",volume:"Volume",access:"Accessibilité",save:"💾 Enregistrer",reset:"↩ Réinitialiser",back:"← Retour au menu",score:"Score :",best:"Record :",pause:"Ⅱ Pause",jump:"SAUTER !",resume:"Reprendre",restart:"Recommencer",menu:"Menu",aiThinking:"Kibel AI prépare une réponse...",ready:"L'assistant est prêt.",saved:"✅ Paramètres enregistrés !",resetDone:"↩ Paramètres réinitialisés.",on:"Activé",off:"Désactivé",phone:"Téléphone",tablet:"Tablette",computer:"Ordinateur",tv:"Télévision",console:"Console",sun:"Soleil",rain:"Pluie",snow:"Neige",fog:"Brouillard",accessText:"Le mode accessibilité affiche un avertissement supplémentaire à l'approche d'un obstacle. Il ne contrôle pas TalkBack."},
+it:{start:"▶ Inizia il gioco",instructions:"❔ Istruzioni",updates:"📋 Registro aggiornamenti",settings:"⚙ Impostazioni",about:"ⓘ Informazioni",feedback:"💬 Invia feedback",tagline:"Salta i WC e raggiungi 1000 punti!",aiTitle:"🤖 Chiedi a Kibel AI",aiSub:"Assistente di Toaletowy Skoczek",aiHello:"Ciao! Sono Kibel AI. Posso aiutarti con il gioco. 🚽",placeholder:"Scrivi un messaggio...",send:"Invia",examples:"❓ Domande di esempio",language:"Lingua",city:"Città",weather:"Meteo",device:"Modalità dispositivo",sound:"Suono",volume:"Volume",access:"Accessibilità",save:"💾 Salva impostazioni",reset:"↩ Ripristina",back:"← Torna al menu",score:"Punteggio:",best:"Record:",pause:"Ⅱ Pausa",jump:"SALTA!",resume:"Riprendi",restart:"Ricomincia",menu:"Menu",aiThinking:"Kibel AI sta preparando una risposta...",ready:"Assistente pronto.",saved:"✅ Impostazioni salvate!",resetDone:"↩ Impostazioni predefinite ripristinate.",on:"Attivo",off:"Disattivato",phone:"Telefono",tablet:"Tablet",computer:"Computer",tv:"Televisore",console:"Console",sun:"Sole",rain:"Pioggia",snow:"Neve",fog:"Nebbia",accessText:"L'accessibilità mostra un avviso aggiuntivo quando si avvicina un ostacolo. Non controlla TalkBack."},
+pt:{start:"▶ Iniciar jogo",instructions:"❔ Instruções",updates:"📋 Histórico de atualizações",settings:"⚙ Configurações",about:"ⓘ Sobre o jogo",feedback:"💬 Enviar opinião",tagline:"Salte as sanitas e consiga 1000 pontos!",aiTitle:"🤖 Pergunte ao Kibel AI",aiSub:"Assistente do Toaletowy Skoczek",aiHello:"Olá! Sou o Kibel AI. Posso ajudar com o jogo. 🚽",placeholder:"Escreva uma mensagem...",send:"Enviar",examples:"❓ Perguntas de exemplo",language:"Idioma",city:"Cidade",weather:"Clima",device:"Modo do dispositivo",sound:"Som",volume:"Volume",access:"Acessibilidade",save:"💾 Guardar configurações",reset:"↩ Restaurar predefinições",back:"← Voltar ao menu",score:"Pontuação:",best:"Recorde:",pause:"Ⅱ Pausa",jump:"SALTAR!",resume:"Retomar",restart:"Reiniciar",menu:"Menu",aiThinking:"Kibel AI está a preparar uma resposta...",ready:"Assistente pronto.",saved:"✅ Configurações guardadas!",resetDone:"↩ Predefinições restauradas.",on:"Ligado",off:"Desligado",phone:"Telemóvel",tablet:"Tablet",computer:"Computador",tv:"Televisão",console:"Consola",sun:"Sol",rain:"Chuva",snow:"Neve",fog:"Nevoeiro",accessText:"A acessibilidade mostra um aviso adicional quando um obstáculo se aproxima. Não controla o TalkBack."},
+nl:{start:"▶ Spel starten",instructions:"❔ Instructies",updates:"📋 Wijzigingslogboek",settings:"⚙ Instellingen",about:"ⓘ Over het spel",feedback:"💬 Feedback sturen",tagline:"Spring over toiletten en haal 1000 punten!",aiTitle:"🤖 Vraag Kibel AI",aiSub:"Assistent van Toaletowy Skoczek",aiHello:"Hoi! Ik ben Kibel AI. Ik kan je helpen met het spel. 🚽",placeholder:"Typ een bericht...",send:"Verzenden",examples:"❓ Voorbeeldvragen",language:"Taal",city:"Stad",weather:"Weer",device:"Apparaatmodus",sound:"Geluid",volume:"Volume",access:"Toegankelijkheid",save:"💾 Instellingen opslaan",reset:"↩ Standaard herstellen",back:"← Terug naar menu",score:"Score:",best:"Record:",pause:"Ⅱ Pauze",jump:"SPRING!",resume:"Hervatten",restart:"Opnieuw",menu:"Menu",aiThinking:"Kibel AI maakt een antwoord...",ready:"Spelassistent is klaar.",saved:"✅ Instellingen opgeslagen!",resetDone:"↩ Standaardinstellingen hersteld.",on:"Aan",off:"Uit",phone:"Telefoon",tablet:"Tablet",computer:"Computer",tv:"Televisie",console:"Console",sun:"Zon",rain:"Regen",snow:"Sneeuw",fog:"Mist",accessText:"De toegankelijkheidsmodus toont een extra waarschuwing wanneer een obstakel nadert. Deze bedient TalkBack niet."},
+uk:{start:"▶ Почати гру",instructions:"❔ Інструкція",updates:"📋 Журнал оновлень",settings:"⚙ Налаштування",about:"ⓘ Про гру",feedback:"💬 Надіслати відгук",tagline:"Перестрибуй туалети та набери 1000 очок!",aiTitle:"🤖 Запитай Kibel AI",aiSub:"Помічник гри Toaletowy Skoczek",aiHello:"Привіт! Я Kibel AI. Я можу допомогти з грою. 🚽",placeholder:"Напиши повідомлення...",send:"Надіслати",examples:"❓ Приклади запитань",language:"Мова",city:"Місто",weather:"Погода",device:"Режим пристрою",sound:"Звук",volume:"Гучність",access:"Доступність",save:"💾 Зберегти налаштування",reset:"↩ Відновити стандартні",back:"← До меню",score:"Рахунок:",best:"Рекорд:",pause:"Ⅱ Пауза",jump:"СТРИБОК!",resume:"Продовжити",restart:"Заново",menu:"Меню",aiThinking:"Kibel AI готує відповідь...",ready:"Помічник готовий.",saved:"✅ Налаштування збережено!",resetDone:"↩ Стандартні налаштування відновлено.",on:"Увімкнено",off:"Вимкнено",phone:"Телефон",tablet:"Планшет",computer:"Комп'ютер",tv:"Телевізор",console:"Консоль",sun:"Сонце",rain:"Дощ",snow:"Сніг",fog:"Туман",accessText:"Режим доступності показує додаткове попередження про перешкоду. Він не керує TalkBack."},
+cs:{start:"▶ Spustit hru",instructions:"❔ Návod",updates:"📋 Seznam aktualizací",settings:"⚙ Nastavení",about:"ⓘ O hře",feedback:"💬 Odeslat názor",tagline:"Přeskakuj toalety a získej 1000 bodů!",aiTitle:"🤖 Zeptej se Kibel AI",aiSub:"Asistent hry Toaletowy Skoczek",aiHello:"Ahoj! Jsem Kibel AI. Mohu ti pomoci s hrou. 🚽",placeholder:"Napiš zprávu...",send:"Odeslat",examples:"❓ Ukázkové otázky",language:"Jazyk",city:"Město",weather:"Počasí",device:"Režim zařízení",sound:"Zvuk",volume:"Hlasitost",access:"Přístupnost",save:"💾 Uložit nastavení",reset:"↩ Obnovit výchozí",back:"← Zpět do menu",score:"Skóre:",best:"Rekord:",pause:"Ⅱ Pauza",jump:"SKOK!",resume:"Pokračovat",restart:"Znovu",menu:"Menu",aiThinking:"Kibel AI připravuje odpověď...",ready:"Asistent je připraven.",saved:"✅ Nastavení uloženo!",resetDone:"↩ Výchozí nastavení obnoveno.",on:"Zapnuto",off:"Vypnuto",phone:"Telefon",tablet:"Tablet",computer:"Počítač",tv:"Televize",console:"Konzole",sun:"Slunce",rain:"Déšť",snow:"Sníh",fog:"Mlha",accessText:"Režim přístupnosti zobrazuje další upozornění při přibližující se překážce. Neovládá TalkBack."},
+ja:{start:"▶ ゲーム開始",instructions:"❔ 遊び方",updates:"📋 更新履歴",settings:"⚙ 設定",about:"ⓘ ゲームについて",feedback:"💬 フィードバックを送信",tagline:"トイレを飛び越えて1000ポイントを目指そう！",aiTitle:"🤖 Kibel AIに質問",aiSub:"Toaletowy Skoczek ゲームアシスタント",aiHello:"こんにちは！Kibel AIです。ゲームについてお手伝いします。🚽",placeholder:"メッセージを入力...",send:"送信",examples:"❓ 質問例",language:"言語",city:"都市",weather:"天気",device:"デバイスモード",sound:"サウンド",volume:"音量",access:"アクセシビリティ",save:"💾 設定を保存",reset:"↩ 初期設定に戻す",back:"← メニューに戻る",score:"スコア：",best:"最高記録：",pause:"Ⅱ 一時停止",jump:"ジャンプ！",resume:"再開",restart:"やり直す",menu:"メニュー",aiThinking:"Kibel AIが回答を準備しています...",ready:"アシスタントの準備ができました。",saved:"✅ 設定を保存しました！",resetDone:"↩ 初期設定に戻しました。",on:"オン",off:"オフ",phone:"スマートフォン",tablet:"タブレット",computer:"パソコン",tv:"テレビ",console:"ゲーム機",sun:"晴れ",rain:"雨",snow:"雪",fog:"霧",accessText:"アクセシビリティモードは障害物が近づくと追加の警告を表示します。Android TalkBackは操作しません。"},
+ko:{start:"▶ 게임 시작",instructions:"❔ 게임 방법",updates:"📋 업데이트 기록",settings:"⚙ 설정",about:"ⓘ 게임 정보",feedback:"💬 의견 보내기",tagline:"변기를 뛰어넘고 1000점을 달성하세요!",aiTitle:"🤖 Kibel AI에게 질문하기",aiSub:"Toaletowy Skoczek 게임 도우미",aiHello:"안녕하세요! 저는 Kibel AI입니다. 게임에 관해 도와드릴게요. 🚽",placeholder:"메시지를 입력하세요...",send:"보내기",examples:"❓ 예시 질문",language:"언어",city:"도시",weather:"날씨",device:"기기 모드",sound:"소리",volume:"볼륨",access:"접근성 모드",save:"💾 설정 저장",reset:"↩ 기본값 복원",back:"← 메뉴로 돌아가기",score:"점수:",best:"최고 기록:",pause:"Ⅱ 일시정지",jump:"점프!",resume:"계속하기",restart:"다시 시작",menu:"메뉴",aiThinking:"Kibel AI가 답변을 준비하고 있습니다...",ready:"게임 도우미가 준비되었습니다.",saved:"✅ 설정이 저장되었습니다!",resetDone:"↩ 기본 설정을 복원했습니다.",on:"켜짐",off:"꺼짐",phone:"휴대전화",tablet:"태블릿",computer:"컴퓨터",tv:"텔레비전",console:"콘솔",sun:"맑음",rain:"비",snow:"눈",fog:"안개",accessText:"접근성 모드는 장애물이 가까워지면 추가 경고를 표시합니다. Android TalkBack을 제어하지 않습니다."}
+};
+
+function tr(key){
+var lang=document.getElementById("languageSelect")?document.getElementById("languageSelect").value:"pl";
+return (translations[lang]&&translations[lang][key])||(translations.pl[key])||key;
+}
+
+function applyLanguage(){
+var lang=document.getElementById("languageSelect").value;
+var t=translations[lang]||translations.pl;
+document.documentElement.lang=lang;
+
+var setText=function(sel,key){
+var el=document.querySelector(sel);
+if(el&&t[key])el.textContent=t[key];
+};
+
+setText("#startButton","start");
+var menu=document.querySelectorAll("#menuScreen [data-screen]");
+if(menu[0])menu[0].textContent=t.instructions;
+if(menu[1])menu[1].textContent=t.updates;
+if(menu[2])menu[2].textContent=t.settings;
+if(menu[3])menu[3].textContent=t.about;
+setText("#feedbackButton","feedback");
+
+var ver=document.getElementById("versionLabel");
+if(ver)ver.textContent="Toaletowy Skoczek 2.5.0.0";
+
+var tagline=document.querySelector("#menuScreen .small-note");
+if(tagline)tagline.textContent=t.tagline;
+
+setText(".kibel-ai h2","aiTitle");
+var sub=document.querySelector(".kibel-ai > .small-note");
+if(sub)sub.textContent=t.aiSub;
+
+var input=document.getElementById("kibelAIInput");
+input.placeholder=t.placeholder;
+input.setAttribute("aria-label",t.placeholder);
+
+setText("#kibelAISend","send");
+setText("#kibelAIExamples","examples");
+setText("#kibelAIStatus","ready");
+
+var hello=aiChat.querySelector(".kibel-ai-message.bot");
+if(hello&&aiHistory.length===0)hello.textContent=t.aiHello;
+
+var labels=document.querySelectorAll("#settingsScreen label.field");
+["language","city","weather","device","sound","volume","access"].forEach(function(k,i){
+if(labels[i]&&labels[i].firstChild)labels[i].firstChild.nodeValue=t[k];
+});
+
+var optionSets={
+city:["warsaw","newyork","paris","tokyo","london","dubai","rome","rio"],
+weather:["sun","rain","snow","fog"],
+device:["phone","tablet","computer","tv","console"],
+sound:["on","off"],
+access:["off","on"]
+};
+
+Object.keys(optionSets).forEach(function(group){
+var el=document.getElementById(({city:"citySelect",weather:"weatherSelect",device:"deviceSelect",sound:"soundSelect",access:"accessSelect"})[group]);
+
+Array.from(el.options).forEach(function(o){
+if(group==="city"){
+var cityNames={
+pl:{warsaw:"Warszawa",newyork:"Nowy Jork",paris:"Paryż",tokyo:"Tokio",london:"Londyn",dubai:"Dubaj",rome:"Rzym",rio:"Rio de Janeiro"},
+en:{warsaw:"Warsaw",newyork:"New York",paris:"Paris",tokyo:"Tokyo",london:"London",dubai:"Dubai",rome:"Rome",rio:"Rio de Janeiro"},
+de:{warsaw:"Warschau",newyork:"New York",paris:"Paris",tokyo:"Tokio",london:"London",dubai:"Dubai",rome:"Rom",rio:"Rio de Janeiro"},
+es:{warsaw:"Varsovia",newyork:"Nueva York",paris:"París",tokyo:"Tokio",london:"Londres",dubai:"Dubái",rome:"Roma",rio:"Río de Janeiro"},
+fr:{warsaw:"Varsovie",newyork:"New York",paris:"Paris",tokyo:"Tokyo",london:"Londres",dubai:"Dubaï",rome:"Rome",rio:"Rio de Janeiro"},
+it:{warsaw:"Varsavia",newyork:"New York",paris:"Parigi",tokyo:"Tokyo",london:"Londra",dubai:"Dubai",rome:"Roma",rio:"Rio de Janeiro"},
+pt:{warsaw:"Varsóvia",newyork:"Nova Iorque",paris:"Paris",tokyo:"Tóquio",london:"Londres",dubai:"Dubai",rome:"Roma",rio:"Rio de Janeiro"},
+nl:{warsaw:"Warschau",newyork:"New York",paris:"Parijs",tokyo:"Tokio",london:"Londen",dubai:"Dubai",rome:"Rome",rio:"Rio de Janeiro"},
+uk:{warsaw:"Варшава",newyork:"Нью-Йорк",paris:"Париж",tokyo:"Токіо",london:"Лондон",dubai:"Дубай",rome:"Рим",rio:"Ріо-де-Жанейро"},
+cs:{warsaw:"Varšava",newyork:"New York",paris:"Paříž",tokyo:"Tokio",london:"Londýn",dubai:"Dubaj",rome:"Řím",rio:"Rio de Janeiro"},
+ja:{warsaw:"ワルシャワ",newyork:"ニューヨーク",paris:"パリ",tokyo:"東京",london:"ロンドン",dubai:"ドバイ",rome:"ローマ",rio:"リオデジャネイロ"},
+ko:{warsaw:"바르샤바",newyork:"뉴욕",paris:"파리",tokyo:"도쿄",london:"런던",dubai:"두바이",rome:"로마",rio:"리우데자네이루"}
+};
+o.textContent=(cityNames[lang]||cityNames.pl)[o.value];
+}else{
+o.textContent=t[o.value]||o.textContent;
+}
+});
+});
+
+setText("#saveSettingsButton","save");
+setText("#resetSettingsButton","reset");
+document.querySelectorAll("[data-back]").forEach(function(b){b.textContent=t.back;});
+
+var accessP=document.querySelector("#settingsScreen .content");
+if(accessP)accessP.textContent=t.accessText;
+
+setText("#pauseButton","pause");
+setText("#jumpButton","jump");
+setText("#resumeButton","resume");
+setText("#restartButton","restart");
+setText("#menuButton","menu");
+
+var hud=document.querySelectorAll(".hudbox");
+if(hud[0])hud[0].firstChild.textContent=t.score+" ";
+if(hud[1])hud[1].firstChild.textContent=t.best+" ";
+}
 
 /* USTAWIENIA: zapis, odczyt i przywracanie */
 var SETTINGS_KEY="toaletowySkoczekSettings";
-var defaultSettings={language:"pl",city:"warsaw",weather:"sun",device:"phone",sound:"on",volume:"0.75",access:"off"};
-var settingsIds={language:"languageSelect",city:"citySelect",weather:"weatherSelect",device:"deviceSelect",sound:"soundSelect",volume:"volumeSelect",access:"accessSelect"};
+
+var defaultSettings={
+language:"pl",
+city:"warsaw",
+weather:"sun",
+device:"phone",
+sound:"on",
+volume:"0.75",
+access:"off"
+};
+
+var settingsIds={
+language:"languageSelect",
+city:"citySelect",
+weather:"weatherSelect",
+device:"deviceSelect",
+sound:"soundSelect",
+volume:"volumeSelect",
+access:"accessSelect"
+};
+
 var settingsStatus=document.getElementById("settingsStatus");
-function updateJumpButton(){var device=document.getElementById("deviceSelect").value;document.getElementById("jumpButton").textContent=(device==="tv"||device==="console")?"OK / SKOK":"SKOK!";}
-function updateSettingsStatus(message){settingsStatus.textContent=message;}
-function loadSettings(){var saved={};try{var raw=localStorage.getItem(SETTINGS_KEY);saved=raw?JSON.parse(raw):{};if(!saved||typeof saved!=="object"||Array.isArray(saved))saved={};}catch(e){saved={};}
-Object.keys(settingsIds).forEach(function(key){var select=document.getElementById(settingsIds[key]),candidate=saved[key],valid=Array.from(select.options).some(function(option){return option.value===candidate;});select.value=valid?candidate:defaultSettings[key];});updateJumpButton();}
-function saveSettings(){var settings={};Object.keys(settingsIds).forEach(function(key){settings[key]=document.getElementById(settingsIds[key]).value;});try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));updateSettingsStatus("✅ Ustawienia zapisane!");}catch(e){updateSettingsStatus("❌ Nie udało się zapisać ustawień w tej przeglądarce.");}}
-function resetSettings(){Object.keys(settingsIds).forEach(function(key){document.getElementById(settingsIds[key]).value=defaultSettings[key];});updateJumpButton();saveSettings();updateSettingsStatus("↩ Przywrócono ustawienia domyślne.");}
+
+function updateJumpButton(){
+var device=document.getElementById("deviceSelect").value;
+document.getElementById("jumpButton").textContent=(device==="tv"||device==="console")?"OK / SKOK":"SKOK!";
+}
+
+function updateSettingsStatus(message){
+settingsStatus.textContent=message;
+}
+
+function loadSettings(){
+var saved={};
+try{
+var raw=localStorage.getItem(SETTINGS_KEY);
+saved=raw?JSON.parse(raw):{};
+if(!saved||typeof saved!=="object"||Array.isArray(saved))saved={};
+}catch(e){saved={};}
+
+Object.keys(settingsIds).forEach(function(key){
+var select=document.getElementById(settingsIds[key]);
+var candidate=saved[key];
+var valid=Array.from(select.options).some(function(option){return option.value===candidate;});
+select.value=valid?candidate:defaultSettings[key];
+});
+
+updateJumpButton();
+applyLanguage();
+}
+
+function saveSettings(){
+var settings={};
+Object.keys(settingsIds).forEach(function(key){
+settings[key]=document.getElementById(settingsIds[key]).value;
+});
+
+try{
+localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));
+updateSettingsStatus("✅ Ustawienia zapisane!");
+}catch(e){
+updateSettingsStatus("❌ Nie udało się zapisać ustawień w tej przeglądarce.");
+}
+}
+
+function resetSettings(){
+Object.keys(settingsIds).forEach(function(key){
+document.getElementById(settingsIds[key]).value=defaultSettings[key];
+});
+updateJumpButton();
+saveSettings();
+updateSettingsStatus("↩ Przywrócono ustawienia domyślne.");
+}
+
 document.getElementById("saveSettingsButton").addEventListener("click",saveSettings);
 document.getElementById("resetSettingsButton").addEventListener("click",resetSettings);
 document.getElementById("deviceSelect").addEventListener("change",updateJumpButton);
+document.getElementById("languageSelect").addEventListener("change",function(){applyLanguage();});
+
 loadSettings();
 })();
 </script>
