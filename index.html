@@ -1,71 +1,212 @@
-<!--
-📢 WAŻNA INFORMACJA!
-Strona Toaletowy Skoczek 2.0 zostanie zamknięta 1 stycznia 2027 roku.
-
-Rozwój gry został przeniesiony na oryginalną stronę Toaletowego Skoczka:
-https://lubiekiblegry.github.io/toaletowyskoczek/
--->
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Strona niedostępna</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      text-align: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 440px;
-      width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 32px 24px;
-    }
-    .code {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #93c5fd;
-      margin-bottom: 8px;
-    }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 26px;
-    }
-    p {
-      margin: 0 0 24px;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-    a {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 10px;
-      background: #2563eb;
-      color: #fff;
-      text-decoration: none;
-      font-weight: 600;
-    }
-    a:hover { background: #1d4ed8; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#183653">
+<title>Toaletowy Skoczek 2.0 — wersja archiwalna</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dce8f1;color:#172b3d;font-family:Arial,Helvetica,sans-serif}
+button,select,input{font:inherit}
+button{border:1px solid #879cac;border-radius:7px;padding:11px 16px;color:#fff;background:#28577d;box-shadow:0 2px 3px #0002;cursor:pointer}
+button:hover{background:#1d4668}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e3a72f;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+.screen{position:absolute;inset:0;display:none;overflow:auto;padding:18px;align-items:center;justify-content:center;background:linear-gradient(#dce8f1,#b9ccdc)}
+.screen.active{display:flex}
+.panel{width:min(720px,100%);max-height:100%;overflow:auto;padding:24px;background:#f8fbfd;border:1px solid #9aafbf;border-radius:10px;box-shadow:0 5px 18px #18365325}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:0 0 10px;text-align:center;color:#173c5b}
+h2{font-size:clamp(23px,5vw,32px);margin:0 0 16px;color:#1c4667}
+.subtitle{text-align:center;color:#4b6478;margin:0 0 22px}
+.menu-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.menu-buttons button{min-height:50px;font-weight:bold}
+.small-note{font-size:13px;color:#526b7e;text-align:center;margin-top:16px}
+.kibel-ai{margin-top:22px;padding:15px;border:1px solid #9aafbf;border-radius:9px;background:#edf4f8}
+.kibel-ai h2{font-size:21px;text-align:center;margin:0 0 7px}
+.kibel-ai-chat{height:180px;overflow-y:auto;padding:10px;border-radius:6px;background:#fff;border:1px solid #b5c5d1;display:flex;flex-direction:column;gap:8px}
+.kibel-ai-message{max-width:90%;padding:9px 11px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:14px}
+.kibel-ai-message.bot{align-self:flex-start;background:#e4edf3;color:#172b3d;border:1px solid #c1d0da}
+.kibel-ai-message.user{align-self:flex-end;background:#d7e9f7;color:#123b5a;border:1px solid #a9c7dc}
+.kibel-ai-controls{display:flex;gap:7px;margin-top:9px}
+.kibel-ai-controls input{min-width:0;flex:1;padding:11px;border-radius:6px;border:1px solid #9aafbf;background:#fff;color:#172b3d}
+.kibel-ai-controls button{padding:10px 12px}
+#kibelAIMicrophone{min-width:46px}
+#kibelAIStatus{margin:8px 0 0}
+.kibel-ai-examples{display:none;flex-direction:column;gap:7px;margin-top:9px}
+.kibel-ai-examples button{text-align:left;padding:9px 11px;background:#e5edf3;color:#1b405d;border:1px solid #aabcc9}
+.kibel-ai-examples button:hover{background:#d5e4ee}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:6px;color:#263f53}
+select{width:100%;padding:10px;border-radius:6px;border:1px solid #9aafbf;background:#fff;color:#172b3d}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.actions button{flex:1}
+.content{line-height:1.55;color:#263f53}
+.content li{margin:8px 0}
+.update-list{display:grid;gap:8px}
+.update-item{padding:10px 12px;border:1px solid #c0ced8;border-radius:6px;background:#f1f5f8}
+.update-note{padding:12px;border-radius:6px;background:#e5edf3;border:1px solid #bdcbd5;color:#263f53}
+#gameScreen{padding:0;overflow:hidden;background:#a9c7d9}
+#gameCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.hudbox{padding:9px 13px;border:1px solid #6c8495;border-radius:6px;background:#f5f8faeF;color:#17364e;font-weight:bold;box-shadow:0 2px 5px #0003}
+.game-controls{position:absolute;left:12px;right:12px;bottom:13px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.game-controls button{min-width:76px}
+#jumpButton{font-size:20px;font-weight:bold;min-width:130px;min-height:60px;background:#2475a6;border-color:#164f75}
+#overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:#071727aa}
+#overlay.show{display:flex}
+.overlay-panel{text-align:center;width:min(440px,100%);padding:24px;border-radius:10px;background:#f8fbfd;border:1px solid #8da3b3;box-shadow:0 8px 30px #0006}
+.overlay-panel h2{margin-bottom:8px}
+kbd{padding:3px 7px;border-radius:4px;background:#e7edf2;border:1px solid #9aafbf}
+.notice{margin-top:18px;padding:13px;border:2px solid #bd8b28;border-radius:7px;background:#fff5d9;color:#533c0b;line-height:1.5;text-align:center}
+.notice a{color:#174f7b;font-weight:bold;overflow-wrap:anywhere}
+@media(max-width:420px){.panel{padding:17px}.kibel-ai-controls{flex-wrap:wrap}.kibel-ai-controls input{flex-basis:100%}.kibel-ai-controls button{flex:1}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <div class="code">404</div>
-    <h1>Strona niedostępna</h1>
-    <p>Ta strona została usunięta lub nie jest już dostępna.</p>
-    <a href="https://www.google.pl" target="_blank" rel="noopener noreferrer">Przejdź do Google</a>
-  </main>
+<section class="screen active" id="menuScreen" aria-label="Menu główne">
+<div class="panel">
+<h1>🚽 Toaletowy Skoczek</h1>
+<p class="subtitle">Wersja archiwalna 2.0</p>
+<div class="menu-buttons">
+<button id="startButton">▶ Rozpocznij grę</button>
+<button data-screen="instructionsScreen">❔ Instrukcja</button>
+<button data-screen="updatesScreen">📋 Log aktualizacji</button>
+<button data-screen="settingsScreen">⚙ Ustawienia</button>
+<button data-screen="aboutScreen">ⓘ O grze</button>
+<button id="feedbackButton">💬 Wyślij opinię</button>
+</div>
+<p class="small-note">Przeskakuj toalety i zdobądź 1000 punktów!</p>
+<div class="notice"><b>📢 Ważna informacja!</b><br>
+Strona Toaletowy Skoczek 2.0 zostanie zamknięta 1 stycznia 2027 roku.<br>
+Rozwój gry został przeniesiony na oryginalną stronę Toaletowego Skoczka.<br>
+🌐 <a href="https://lubiekiblegry.github.io/toaletowyskoczek/">https://lubiekiblegry.github.io/toaletowyskoczek/</a>
+</div>
+<div class="kibel-ai" id="kibelAI">
+<h2>🤖 Zapytaj się Kibel AI</h2>
+<p class="small-note">Asystent gry Toaletowy Skoczek</p>
+<div id="kibelAIChat" class="kibel-ai-chat" role="log" aria-live="polite">
+<div class="kibel-ai-message bot">Cześć! Jestem Kibel AI. Mogę pomóc Ci w sprawach gry. 🚽</div>
+</div>
+<div class="kibel-ai-controls">
+<input id="kibelAIInput" type="text" maxlength="1000" placeholder="Napisz wiadomość..." aria-label="Wiadomość do Kibel AI">
+<button id="kibelAIMicrophone" type="button" aria-label="Mów do Kibel AI">🎤</button>
+<button id="kibelAISend" type="button">Wyślij</button>
+</div>
+<p id="kibelAIStatus" class="small-note" aria-live="polite">Asystent gry jest gotowy.</p>
+<button id="kibelAIExamples" type="button" aria-expanded="false" aria-controls="kibelAIExamplesList" style="width:100%;margin-top:9px">❓ Przykładowe pytania</button>
+<div id="kibelAIExamplesList" class="kibel-ai-examples">
+<button class="ai-example" type="button">Dzięki czemu powstał Kibel AI?</button>
+<button class="ai-example" type="button">Jak wysłać opinię?</button>
+<button class="ai-example" type="button">Jak zmienić ustawienia?</button>
+<button class="ai-example" type="button">Jak zdobyć 1000 punktów?</button>
+<button class="ai-example" type="button">Jak działa system rekordów?</button>
+<button class="ai-example" type="button">Co nowego w wersji 2.0.0.2?</button>
+</div>
+</div>
+</div>
+</section>
+<section class="screen" id="instructionsScreen"><div class="panel">
+<h2>❔ Instrukcja gry</h2><div class="content">
+<ol><li>Naciśnij „Rozpocznij grę”.</li><li>Przeskakuj nad każdą nadjeżdżającą toaletą.</li><li>Za każdą ominiętą toaletę otrzymujesz 1 punkt.</li><li>Kolizja z przeszkodą kończy rozgrywkę.</li><li>Celem jest zdobycie 1000 punktów. Rekord jest zapisywany na urządzeniu.</li></ol>
+<h3>Sterowanie</h3><ul><li><b>Telefon i tablet:</b> dotknij ekranu lub przycisku „SKOK!”.</li><li><b>Komputer:</b> naciśnij <kbd>Spacja</kbd> albo <kbd>↑</kbd>.</li><li><b>Pauza:</b> przycisk „Pauza”, P lub Esc.</li></ul>
+</div><div class="actions"><button data-back>← Wróć do menu</button></div>
+</div></section>
+<section class="screen" id="updatesScreen"><div class="panel">
+<h2>📋 Dziennik aktualizacji</h2><div class="content">
+<h3>🚽 Wersja 2.0.0.2</h3><div class="update-list">
+<div class="update-item">🤖 Dodano Kibel AI — asystenta gry.</div>
+<div class="update-item">💬 Dodano czat tekstowy z Kibel AI.</div>
+<div class="update-item">🎤 Dodano obsługę mikrofonu i rozpoznawania mowy w obsługiwanych przeglądarkach.</div>
+<div class="update-item">☁️ Przygotowano połączenie z modelem AI za pośrednictwem Cloudflare Worker.</div>
+<div class="update-item">❓ Dodano przykładowe pytania do Kibel AI.</div>
+</div>
+<h3>🚽 Wersja 2.0.0.1</h3><div class="update-list">
+<div class="update-item">🏙️ Wybór jednego z 8 miast.</div><div class="update-item">🌦️ Wybór pogody: słońce, deszcz, śnieg i mgła.</div>
+<div class="update-item">🌍 Wybór spośród 11 języków.</div><div class="update-item">🔊 Efekty dźwiękowe i regulacja głośności.</div>
+<div class="update-item">🏆 Zapisywanie najlepszego wyniku.</div><div class="update-item">⏸️ Pauza i wznawianie gry.</div><div class="update-item">🔄 Ponowne rozpoczęcie rozgrywki.</div><div class="update-item">🎉 Ekran zwycięstwa po zdobyciu 1000 punktów.</div>
+</div>
+<h3>Wersja 1.0</h3><p>Pierwsza podstawowa wersja gry — przeskakiwanie toalet i zdobywanie punktów.</p>
+</div><div class="actions"><button data-back>← Wróć do menu</button></div>
+</div></section>
+<section class="screen" id="settingsScreen"><div class="panel">
+<h2>⚙ Ustawienia</h2><div class="field-grid">
+<label class="field">Miasto<select id="citySelect"><option value="warsaw">Warszawa</option><option value="newyork">Nowy Jork</option><option value="paris">Paryż</option><option value="tokyo">Tokio</option><option value="london">Londyn</option><option value="dubai">Dubaj</option><option value="rome">Rzym</option><option value="rio">Rio de Janeiro</option></select></label>
+<label class="field">Pogoda<select id="weatherSelect"><option value="sun">Słońce</option><option value="rain">Deszcz</option><option value="snow">Śnieg</option><option value="fog">Mgła</option></select></label>
+<label class="field">Dźwięk<select id="soundSelect"><option value="on">Włączony</option><option value="off">Wyłączony</option></select></label>
+<label class="field">Głośność<select id="volumeSelect"><option value="0.25">25%</option><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="1">100%</option></select></label>
+</div><p id="settingsStatus" class="small-note">Ustawienia zapisują się automatycznie na tym urządzeniu.</p>
+<div class="actions"><button id="saveSettingsButton">💾 Zapisz ustawienia</button><button id="resetSettingsButton">↩ Przywróć domyślne</button><button data-back>← Wróć do menu</button></div>
+</div></section>
+<section class="screen" id="aboutScreen"><div class="panel">
+<h2>ⓘ O grze</h2><div class="content"><p>Toaletowy Skoczek to prosta gra zręcznościowa. Twoim zadaniem jest przeskakiwanie toalet. Każda ominięta przeszkoda daje jeden punkt. Spróbuj zdobyć 1000 punktów!</p><p>Wersja archiwalna: 2.0</p></div>
+<div class="actions"><button data-back>← Wróć do menu</button></div>
+</div></section>
+<section class="screen" id="gameScreen" aria-label="Gra">
+<canvas id="gameCanvas"></canvas>
+<div class="hud"><div class="hudbox">Wynik: <span id="score">0</span></div><div class="hudbox">Rekord: <span id="best">0</span></div></div>
+<div class="game-controls"><button id="pauseButton">Ⅱ Pauza</button><button id="jumpButton">SKOK!</button></div>
+<div id="overlay"><div class="overlay-panel"><h2 id="overlayTitle">Pauza</h2><p id="overlayText">Gra została wstrzymana.</p><div class="actions"><button id="resumeButton">Wznów</button><button id="restartButton">Od nowa</button><button id="menuButton">Menu</button></div></div></div>
+</section>
+<script>
+(function(){
+"use strict";
+var screens=document.querySelectorAll(".screen"),gameScreen=document.getElementById("gameScreen");
+function showScreen(id){screens.forEach(function(s){s.classList.remove("active")});var t=document.getElementById(id);if(t)t.classList.add("active")}
+document.querySelectorAll("[data-screen]").forEach(function(b){b.addEventListener("click",function(){showScreen(b.dataset.screen)})});
+document.querySelectorAll("[data-back]").forEach(function(b){b.addEventListener("click",function(){showScreen("menuScreen")})});
+var canvas=document.getElementById("gameCanvas"),ctx=canvas.getContext("2d"),scoreEl=document.getElementById("score"),bestEl=document.getElementById("best");
+var overlay=document.getElementById("overlay"),overlayTitle=document.getElementById("overlayTitle"),overlayText=document.getElementById("overlayText");
+var score=0,best=0,running=false,paused=false,gameOver=false,frame=0,speed=3.8,ground=0,player,obstacles=[],lastTime=0,raf=0;
+try{best=Number(localStorage.getItem("toaletowySkoczekRecord")||0)||0}catch(e){best=0}bestEl.textContent=best;
+var audioCtx=null;
+function sound(freq,duration,type){if(document.getElementById("soundSelect").value==="off")return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();var o=audioCtx.createOscillator(),g=audioCtx.createGain(),v=Number(document.getElementById("volumeSelect").value);o.type=type||"sine";o.frequency.value=freq;g.gain.setValueAtTime(.08*v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function resize(){var dpr=Math.min(window.devicePixelRatio||1,2),w=gameScreen.clientWidth,h=gameScreen.clientHeight;canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);ground=h-75;if(player)player.y=Math.min(player.y,ground-player.h)}
+window.addEventListener("resize",resize);
+function reset(){var w=gameScreen.clientWidth,h=gameScreen.clientHeight;score=0;frame=0;speed=3.8;ground=h-75;player={x:Math.max(45,w*.12),y:ground-58,w:44,h:58,vy:0,onGround:true};obstacles=[];scoreEl.textContent="0";bestEl.textContent=String(best);gameOver=false;paused=false;running=true;overlay.classList.remove("show");lastTime=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
+function start(){showScreen("gameScreen");resize();reset();sound(660,.08)}
+function jump(){if(!running||paused||gameOver)return;if(player.onGround){player.vy=-15.5;player.onGround=false;sound(520,.09,"triangle")}}
+function pause(){if(!running||gameOver)return;paused=true;running=false;overlayTitle.textContent="Pauza";overlayText.textContent="Gra została wstrzymana.";document.getElementById("resumeButton").style.display="";overlay.classList.add("show")}
+function resume(){if(gameOver)return;paused=false;running=true;overlay.classList.remove("show");lastTime=0;raf=requestAnimationFrame(loop)}
+function endGame(){if(gameOver)return;running=false;gameOver=true;overlayTitle.textContent=score>=1000?"🎉 Wygrana!":"Koniec gry";overlayText.textContent=score>=1000?"Gratulacje! Zdobyto 1000 punktów.":"Twój wynik: "+score+" punktów.";document.getElementById("resumeButton").style.display="none";overlay.classList.add("show");sound(150,.35,"sawtooth")}
+function addObstacle(){var h=39+Math.random()*7;obstacles.push({x:gameScreen.clientWidth+20,y:ground-h,w:42,h:h,passed:false})}
+function drawBackground(w,h){
+var city=document.getElementById("citySelect").value,weather=document.getElementById("weatherSelect").value;
+var skies={warsaw:"#8dbbd8",newyork:"#8ab5d1",paris:"#a5c5d8",tokyo:"#9abbd8",london:"#91afc3",dubai:"#e3b58a",rome:"#b9c9cf",rio:"#7ebbd0"};
+var sky=ctx.createLinearGradient(0,0,0,ground);sky.addColorStop(0,weather==="fog"?"#9aaeb9":(skies[city]||skies.warsaw));sky.addColorStop(1,"#e2c6a4");ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+if(weather==="sun"){ctx.fillStyle="#fff0bd";ctx.beginPath();ctx.arc(w*.78,Math.max(55,ground*.22),22,0,Math.PI*2);ctx.fill()}
+for(var i=0;i<15;i++){var bw=48+(i%4)*17,bh=65+(i*37%100),x=((i*91-frame*speed*.16)%(w+120)+w+120)%(w+120)-60;ctx.fillStyle=["#536a7b","#657b89","#788b95"][i%3];ctx.fillRect(x,ground-65-bh,bw,bh);ctx.fillStyle="#f6d99b";for(var wx=x+7;wx<x+bw-5;wx+=14)for(var wy=ground-55-bh;wy<ground-75;wy+=19)ctx.fillRect(wx,wy,5,7)}
+ctx.fillStyle="#527e68";if(city==="rio"){ctx.beginPath();ctx.moveTo(0,ground-30);for(var z=0;z<=w;z+=20)ctx.lineTo(z,ground-60-Math.sin(z*.009)*30);ctx.lineTo(w,ground);ctx.lineTo(0,ground);ctx.fill()}
+ctx.fillStyle="#69747a";ctx.fillRect(0,ground-12,w,h-ground+12);ctx.fillStyle="#d0c8b3";ctx.fillRect(0,ground-14,w,7);ctx.fillStyle="#eee1b9";for(var l=0;l<8;l++){var lx=(l*125-frame*speed*1.1)%(w+130);ctx.fillRect(lx,ground+30,52,3)}
+if(weather==="rain"){ctx.strokeStyle="#dceeff99";for(var r=0;r<45;r++){var rx=(r*71+frame*4)%w,ry=(r*37+frame*7)%ground;ctx.beginPath();ctx.moveTo(rx,ry);ctx.lineTo(rx-4,ry+12);ctx.stroke()}}
+if(weather==="snow"){ctx.fillStyle="#fff";for(var s=0;s<30;s++){ctx.beginPath();ctx.arc((s*83+frame*.5)%w,(s*47+frame)%ground,2,0,Math.PI*2);ctx.fill()}}
+if(weather==="fog"){ctx.fillStyle="#e0e8eb88";ctx.fillRect(0,ground-180,w,180)}
+}
+function drawToilet(o){ctx.save();ctx.translate(o.x,o.y);ctx.fillStyle="#f5f7fa";ctx.strokeStyle="#718391";ctx.lineWidth=2;ctx.fillRect(9,0,24,20);ctx.beginPath();ctx.ellipse(21,27,21,12,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle="#d9e1e9";ctx.beginPath();ctx.moveTo(5,27);ctx.lineTo(10,39);ctx.lineTo(32,39);ctx.lineTo(38,27);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+function drawPlayer(){ctx.fillStyle="#e9a52d";ctx.fillRect(player.x,player.y,player.w,player.h);ctx.fillStyle="#263b54";ctx.fillRect(player.x+28,player.y+13,6,6);ctx.fillStyle="#fff";ctx.fillRect(player.x+8,player.y+player.h-5,12,5);ctx.fillRect(player.x+28,player.y+player.h-5,12,5)}
+function loop(time){if(!running)return;var dt=lastTime?Math.min((time-lastTime)/16.67,2):1;lastTime=time;frame+=dt;var w=gameScreen.clientWidth,h=gameScreen.clientHeight;ctx.clearRect(0,0,w,h);drawBackground(w,h);player.vy+=.82*dt;player.y+=player.vy*dt;if(player.y+player.h>=ground){player.y=ground-player.h;player.vy=0;player.onGround=true}if(frame%Math.max(48,Math.floor(92-speed*3))<dt)addObstacle();obstacles.forEach(function(o){o.x-=speed*dt;drawToilet(o);if(!o.passed&&o.x+o.w<player.x){o.passed=true;score++;scoreEl.textContent=String(score);if(score>best){best=score;bestEl.textContent=String(best);try{localStorage.setItem("toaletowySkoczekRecord",String(best))}catch(e){}}if(score>=1000)endGame()}var px=player.x+5,py=player.y+5,pw=player.w-10,ph=player.h-5;if(px<o.x+o.w-5&&px+pw>o.x+5&&py<o.y+o.h-4&&py+ph>o.y+8)endGame()});obstacles=obstacles.filter(function(o){return o.x+o.w>-10});drawPlayer();if(running)raf=requestAnimationFrame(loop)}
+/* KIBEL AI — zachowano czat i mikrofon */
+var KIBEL_AI_URL="https://snowy-silence-d8f6.creeperekofficial2026.workers.dev",aiChat=document.getElementById("kibelAIChat"),aiInput=document.getElementById("kibelAIInput"),aiStatus=document.getElementById("kibelAIStatus"),aiSend=document.getElementById("kibelAISend"),aiMic=document.getElementById("kibelAIMicrophone"),examplesButton=document.getElementById("kibelAIExamples"),examplesList=document.getElementById("kibelAIExamplesList"),aiBusy=false,aiHistory=[];
+function aiAddMessage(text,who){var el=document.createElement("div");el.className="kibel-ai-message "+who;el.textContent=text;aiChat.appendChild(el);aiChat.scrollTop=aiChat.scrollHeight}
+function localAnswer(message){var q=message.toLowerCase();if(q.includes("dzięki czemu")&&q.includes("powstał")||q.includes("jak powstał kibel ai"))return "Kibel AI powstał jako asystent gry Toaletowy Skoczek. Strona wysyła pytania do skonfigurowanego serwera Cloudflare Worker. Nie mogę potwierdzić dokładnej nazwy modelu AI bez sprawdzenia konfiguracji Workera.";if(q.includes("opini"))return "Aby wysłać opinię, naciśnij w menu gry przycisk „Wyślij opinię”.";if(q.includes("ustawien"))return "Otwórz „Ustawienia”, wybierz miasto, pogodę i dźwięk, a następnie zapisz zmiany.";if(q.includes("1000")||q.includes("punkt"))return "Za każdą ominiętą toaletę otrzymujesz 1 punkt. Przeskakuj przeszkody, aby dotrzeć do 1000 punktów.";if(q.includes("rekord"))return "Najlepszy wynik jest zapisywany w pamięci lokalnej przeglądarki na tym urządzeniu.";if(q.includes("nowego")||q.includes("2.0.0.2"))return "W wersji 2.0.0.2 dodano Kibel AI, czat tekstowy, obsługę mikrofonu w zgodnych przeglądarkach oraz przykładowe pytania.";return null}
+async function askKibelAI(){var message=aiInput.value.trim();if(!message||aiBusy)return;aiInput.value="";aiAddMessage(message,"user");aiBusy=true;aiSend.disabled=true;aiStatus.textContent="Kibel AI przygotowuje odpowiedź...";var local=localAnswer(message);if(local){aiAddMessage(local,"bot");aiHistory.push({role:"user",content:message},{role:"assistant",content:local});aiHistory=aiHistory.slice(-12);aiBusy=false;aiSend.disabled=false;aiStatus.textContent="Odpowiedź z lokalnej pomocy gry.";return}try{var response=await fetch(KIBEL_AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:message,history:aiHistory})});var data=await response.json();if(!response.ok)throw new Error(data.error||"Błąd połączenia ("+response.status+").");if(!data.answer)throw new Error("Serwer nie zwrócił odpowiedzi.");aiAddMessage(data.answer,"bot");aiHistory.push({role:"user",content:message},{role:"assistant",content:data.answer});aiHistory=aiHistory.slice(-12);aiStatus.textContent="Odpowiedź otrzymana."}catch(error){aiAddMessage("Nie udało się połączyć z Kibel AI. Sprawdź połączenie i spróbuj ponownie.","bot");aiStatus.textContent="Błąd połączenia z asystentem."}finally{aiBusy=false;aiSend.disabled=false}}
+aiSend.addEventListener("click",askKibelAI);aiInput.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();askKibelAI()}});
+examplesButton.addEventListener("click",function(){var open=examplesList.style.display!=="flex";examplesList.style.display=open?"flex":"none";examplesButton.setAttribute("aria-expanded",String(open))});
+document.querySelectorAll(".ai-example").forEach(function(b){b.addEventListener("click",function(){if(aiBusy)return;aiInput.value=b.textContent;askKibelAI()})});
+var SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(SpeechRecognition){var recognition=new SpeechRecognition();recognition.lang="pl-PL";recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=function(){aiStatus.textContent="Słucham...";aiMic.disabled=true};recognition.onresult=function(event){aiInput.value=event.results[0][0].transcript;aiStatus.textContent="Rozpoznano mowę. Wysyłam wiadomość...";askKibelAI()};recognition.onerror=function(){aiStatus.textContent="Nie udało się rozpoznać mowy. Możesz napisać wiadomość."};recognition.onend=function(){aiMic.disabled=false};aiMic.addEventListener("click",function(){try{recognition.start()}catch(e){aiStatus.textContent="Mikrofon jest już uruchomiony."}})}else{aiMic.addEventListener("click",function(){aiStatus.textContent="Ta przeglądarka nie obsługuje rozpoznawania mowy. Możesz korzystać z czatu tekstowego."})}
+document.getElementById("startButton").addEventListener("click",start);
+document.getElementById("feedbackButton").addEventListener("click",function(){window.location.href="https://lubiekiblegry.github.io/feedback/"});
+document.getElementById("jumpButton").addEventListener("click",jump);document.getElementById("pauseButton").addEventListener("click",pause);document.getElementById("resumeButton").addEventListener("click",resume);document.getElementById("restartButton").addEventListener("click",reset);
+document.getElementById("menuButton").addEventListener("click",function(){running=false;paused=false;overlay.classList.remove("show");showScreen("menuScreen")});
+gameScreen.addEventListener("pointerdown",function(e){if(e.target===canvas)jump()});
+window.addEventListener("keydown",function(e){var key=e.key;if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(key)>=0)e.preventDefault();if(!gameScreen.classList.contains("active"))return;if(key===" "||key==="ArrowUp"||key==="Enter")jump();else if(key.toLowerCase()==="p"||key==="Escape"||key==="Backspace"){if(paused)resume();else pause()}});
+var SETTINGS_KEY="toaletowySkoczekSettings",defaults={city:"warsaw",weather:"sun",sound:"on",volume:"0.75"},ids=["citySelect","weatherSelect","soundSelect","volumeSelect"],settingsStatus=document.getElementById("settingsStatus");
+function loadSettings(){try{var s=JSON.parse(localStorage.getItem(SETTINGS_KEY)||"{}");ids.forEach(function(id){var key=id.replace("Select","");var el=document.getElementById(id);if(s[key]&&Array.from(el.options).some(function(o){return o.value===s[key]}))el.value=s[key]})}catch(e){}}
+function saveSettings(){var s={};ids.forEach(function(id){s[id.replace("Select","")]=document.getElementById(id).value});try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));settingsStatus.textContent="✅ Ustawienia zapisane!"}catch(e){settingsStatus.textContent="Nie udało się zapisać ustawień."}}
+function resetSettings(){ids.forEach(function(id){document.getElementById(id).value=defaults[id.replace("Select","")]});saveSettings();settingsStatus.textContent="↩ Przywrócono ustawienia domyślne."}
+document.getElementById("saveSettingsButton").addEventListener("click",saveSettings);document.getElementById("resetSettingsButton").addEventListener("click",resetSettings);loadSettings();
+})();
+</script>
 </body>
 </html>
